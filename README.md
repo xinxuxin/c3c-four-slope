@@ -15,7 +15,7 @@ in Tao's optimization-constants repository.
 
 Write $D = H(X-Y)$ and let $M$ be the largest of the four test entropies.
 
-- **Theorem 1.2** (Lean) quantifies the non-attainment in Bronder's Theorem 5.2.
+- **Theorem 1.2** (Lean: integer case) quantifies the non-attainment in Bronder's Theorem 5.2.
   For finitely supported integer laws with $n = |\mathrm{supp}(X-Y)| \ge 2$, we have
   $(4 + 1/(125000\log_2 n))\,D \le 7M$. When $D>M$, the amplified rate is at most
   $7/(4 + 1/(125000\log_2 n))$. See `C3c.General.theorem_1_2_a`,
