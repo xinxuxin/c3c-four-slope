@@ -50,9 +50,9 @@ status:
   scope: >-
     Challenge.lean states the set version of the lower bound with all
     definitions written out in core Mathlib terms. The full development (C3c)
-    additionally proves the entropy version and C3c_ent > c1, the conditional
-    upper bounds of Theorem 1.3 and Proposition 8.1 of the paper. Remark 1.2
-    (the support-dependent upper bound) is not formalized.
+    additionally proves the entropy version and C3c_ent > c1, the integer
+    cases of Theorem 1.2 and Corollary 10.5, the conditional upper bounds
+    of Theorem 1.3 and Proposition 8.1 of the paper.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -99,6 +99,16 @@ alignment:
       module: "C3c.Lower.Statement"
       status: "proved"
       note: "Set and entropy versions, C3c_set >= c1 and C3c_ent > c1."
+    - source: "Theorem 1.2(a)"
+      lean: "C3c.General.theorem_1_2_a"
+      module: "C3c.General.Statement"
+      status: "proved"
+      note: "Integer case. Also C3c.General.theorem_1_2_ratio."
+    - source: "Theorem 1.2(b)"
+      lean: "C3c.General.theorem_1_2_b"
+      module: "C3c.General.Statement"
+      status: "proved"
+      note: "Integer case, including the amplified rate."
     - source: "Theorem 1.3(a)"
       lean: "Cond292.theoremA"
       module: "C3c.Cond292.Statement"
@@ -114,5 +124,10 @@ alignment:
       module: "C3c.Classes.MemberR3"
       status: "proved"
       note: "Also C3c.Classes.proposition_8_1_lower."
+    - source: "Corollary 10.5"
+      lean: "C3c.General.corollary_10_5"
+      module: "C3c.General.Statement"
+      status: "proved"
+      note: "Set bound in the integer case."
 
 acknowledgements: "Lean 4 and Mathlib."
