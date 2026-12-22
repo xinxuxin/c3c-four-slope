@@ -15,9 +15,16 @@ in Tao's optimization-constants repository.
 
 Write $D = H(X-Y)$ and let $M$ be the largest of the four test entropies.
 
+- **Theorem 1.2** (Lean) quantifies the non-attainment in Bronder's Theorem 5.2.
+  For finitely supported integer laws with $n = |\mathrm{supp}(X-Y)| \ge 2$, we have
+  $(4 + 1/(125000\log_2 n))\,D \le 7M$. When $D>M$, the amplified rate is at most
+  $7/(4 + 1/(125000\log_2 n))$. See `C3c.General.theorem_1_2_a`,
+  `C3c.General.theorem_1_2_ratio` and `C3c.General.theorem_1_2_b`.
 - **Theorem 1.3(a)** (Lean): the bound $292/171$ for integer laws satisfying the residue and near-Gaussian quotient hypotheses (A1) and (A2).
 - **Theorem 1.3(b)** (Lean): strict upper bounds 1.702978620110, 1.727607151844 and 1.734435464403 on the amplified rates of three classes of lifted profiles. **Proposition 8.1** (Lean): the construction of Theorem 1.1 lies in these classes.
-- **Remark 1.2** (formal verification in progress): $(4 + 1/(125000\log_2 n))\,D \le 7M$ for integer laws with $n = |\mathrm{supp}(X-Y)| \ge 2$.
+- **Corollary 10.5** (Lean, `C3c.General.corollary_10_5`).
+  For a finite integer graph with at least two distinct differences,
+  the number of differences is at most $2^{-1/500000}N^{7/4}$, with $N$ as in Theorem 1.1.
 
 These upper bounds concern the stated laws and profiles. The unrestricted
 upper bound remains $7/4$.

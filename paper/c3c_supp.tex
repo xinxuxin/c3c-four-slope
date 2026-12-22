@@ -24,7 +24,7 @@
 \newcommand{\IfCondTwo}[2]{\iflean@condtwo#1\else#2\fi}
 \newcommand{\IfMember}[2]{\iflean@member#1\else#2\fi}
 \makeatother
-\leangeneralfalse
+\leangeneraltrue
 \leancondtwotrue
 \leanmembertrue
 \citebxfalse
@@ -388,7 +388,7 @@ last assertion. The encoding of Lemma~\ref{M-lem:encode} from $\Z^b$ to $\Z$
 changes none of these entropies.
 \end{proof}
 
-\begin{remark}[Sets; formal verification pending]\label{rem:realizesets}
+\begin{remark}[Sets; not formalized in Lean]\label{rem:realizesets}
 We expect that for every $N_0$ and all large $b$ the sets $A,B,G$ of the
 proof of Proposition~\ref{prop:realize} also have the properties stated in
 Proposition~\ref{M-prop:amp}: $\mathcal N=\max\{|A|,|B|,|A\stackrel{G}{+}B|,
@@ -396,7 +396,7 @@ Proposition~\ref{M-prop:amp}: $\mathcal N=\max\{|A|,|B|,|A\stackrel{G}{+}B|,
 remaining steps of the proof of Proposition~\ref{M-prop:amp} give this, since
 the factor $8$ in $|G_b|\ge|\Omega|/(8\nu^2)$ changes only the $O(\sqrt b)$
 term there. This set form is not part of the formalization of
-Theorem~\ref{M-thm:classes}(a), and its formal verification is pending.
+Theorem~\ref{M-thm:classes}(a).
 \end{remark}
 
 \begin{remark}\label{rem:KTweights}

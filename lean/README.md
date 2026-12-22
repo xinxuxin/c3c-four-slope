@@ -10,20 +10,20 @@ lake exe cache get
 lake build
 ```
 
-Every declaration listed below depends only on the standard axioms
-`propext`, `Classical.choice` and `Quot.sound`. There is no `sorry`,
-`admit`, `native_decide` or additional axiom anywhere in the project.
+The proofs listed below depend only on the standard axioms
+`propext`, `Classical.choice` and `Quot.sound`. The only proof placeholder
+is in the Palomar statement in `Challenge.lean`. Its proof is in `Solution.lean`.
 
 | Paper | Lean |
 |---|---|
 | Theorem 1.1(a), self-contained statement for the Palomar registry | `C3c.lower_bound_sets` (`Challenge.lean`, proved in `Solution.lean`) |
 | Theorem 1.1 (lower bound, set and entropy versions) | `C3c.Lower.theorem_1_1` |
+| Theorem 1.2(a) (support-dependent upper bound and ratio) | `C3c.General.theorem_1_2_a`, `C3c.General.theorem_1_2_ratio` |
+| Theorem 1.2(b) (amplified rate) | `C3c.General.theorem_1_2_b` |
 | Theorem 1.3(a) (292/171 under (A1), (A2)) | `Cond292.theoremA`, `Cond292.theoremB`, `Cond292.coverage` |
 | Theorem 1.3(b) (three profile classes) | `C3c.Classes.binary_bound`, `C3c.Classes.product_bound`, `C3c.Classes.excess_bound` |
 | Proposition 8.1 (the construction lies in the three classes) | `C3c.Classes.proposition_8_1`, `C3c.Classes.proposition_8_1_lower` |
-
-Remark 1.2 (the support-dependent upper bound) is not yet formalized;
-it will be added to this project when complete.
+| Corollary 10.5 (set bound) | `C3c.General.corollary_10_5` |
 
 To print the axioms of a declaration:
 
