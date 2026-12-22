@@ -1,6 +1,6 @@
 # Bounds for the four-slope sum–difference constant
 
-Xin Xu · 22 December 2026
+Xin Xu (Carnegie Mellon University; Eragon) · 22 December 2026
 
 **Theorem 1.1** (verified in Lean 4). $C_{3c} \ge 1.699226404943128$.
 
