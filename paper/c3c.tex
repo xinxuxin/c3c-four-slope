@@ -251,7 +251,8 @@ $|A\stackrel{G}{-}B|\le2^{-1/500000}K^{7/4}$ (Corollary~\ref{cor:sets}). The
 same holds for finite subsets of a torsion-free abelian group, for instance of
 $\R$ (Section~\ref{sec:support}); the argument does not apply to groups with
 torsion. The Lean formalization of Theorem~\ref{thm:support} and
-Corollary~\ref{cor:sets} covers only the case of $\Z$.
+Corollary~\ref{cor:sets} covers $\Z$ and $\R$, but not a general torsion-free
+group.
 The proof bounds the Katz--Tao deficit, the difference of the two
 sides of \eqref{eq:KTintro}, from below by $\epsilon_Nh_D$. For an argument
 that only bounds this deficit from below, a factor of order $1/\log N$ cannot
@@ -1775,8 +1776,10 @@ $d$. Composing such an isomorphism with the map of Lemma~\ref{lem:encode} for
 the finite set of values of $X$, $Y$, $X\pm Y$ and $X+2Y$ gives a homomorphism
 $\Gamma\to\Z$ that is injective on all these values. It preserves all the
 entropies and the number $N$ in Theorem~\ref{thm:support}, and the sizes of
-the five sets in Corollary~\ref{cor:sets}. The Lean proofs cover only the
-integer case and do not include this reduction via Lemma~\ref{lem:encode}.
+the five sets in Corollary~\ref{cor:sets}. The Lean proofs cover $\Z$ and
+$\R$. For $\R$ they do not use this reduction, but repeat the argument of this
+section with the characters $x\mapsto e^{\mathrm itx}$ of $\R$; there finite
+averages over $t$ replace the integral in the proof of Lemma~\ref{lem:atom}.
 The argument does not apply to
 groups with torsion, since the proofs of Lemmas~\ref{lem:fourier}
 and~\ref{lem:atom} use characters of $\Z$ and Lemma~\ref{lem:nearatom} uses
