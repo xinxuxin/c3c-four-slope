@@ -80,8 +80,8 @@ except the statement on rates in part~(b), and the class conditions of
 Remark~\ref{M-rem:coverage}.}{This supplement proves
 Theorem~\ref{M-thm:classes} of the paper, except the statement on rates, and
 the class conditions of \Member~\ref{M-prop:member}. The detailed argument for the conditional
-bound sketched in Remark~\ref{M-rem:cond292} of the paper is not included in
-this version; its formal verification is in progress.} The statement on
+bound sketched in Remark~\ref{M-rem:cond292} of the paper is not included
+here; its formal verification is in progress.} The statement on
 rates is deduced from the strict bounds of
 Theorem~\ref{M-thm:classes}\PB{}(i)--(iii) proved here, in the Lean
 formalization; see Remark~\ref{M-rem:layerR} of the paper. References such as
@@ -102,7 +102,8 @@ For $r\ge0$ and $a,b,c,d\ge0$ we write, for $\pi\in\R^6$,
 \begin{equation}\label{eq:L}
  \cL(\pi)=\cL_{r;a,b,c,d}(\pi)=\pi_D+r\pi_J-a\pi_s-b\pi_t-c\pi_+-d\pi_- .
 \end{equation}
-The functional is linear, so $\cL(\pi+\pi')=\cL(\pi)+\cL(\pi')$. If
+The weight $r$ plays the role of $\omega$ in \eqref{M-eq:hashform} of the
+paper. The functional is linear, so $\cL(\pi+\pi')=\cL(\pi)+\cL(\pi')$. If
 $a+b+c+d=1+2r$, then $\cL$ is unchanged when a constant is added to the five
 single entries and twice that constant to the joint entry.
 
@@ -841,15 +842,15 @@ left side of (A2) is less than $5.84\cdot72L/N<0.0001168L$, because
 $N=2\cdot10^{18}n$.
 
 }{}\emph{Hypotheses of Theorem~\ref{M-thm:classes}\PB{}(i)--(iii).} Here $m=L$. Let $\phi:\cG\to\F_2^n$ be the
-projection to the binary factor $(\Z/2\Z)^n$. Then $\phi(R)=A\bmod2=b$ and
-$\phi(Q)=y$. Since $A$ is a function of $(b,i)$, $H(R\mid\phi(R))\le H(i)\le
+projection to the binary factor $(\Z/2\Z)^n$. Then $\phi(R)=\hat R\bmod2=z$ and
+$\phi(Q)=y$. Since $\hat R$ is a function of $(z,i)$, $H(R\mid\phi(R))\le H(i)\le
 n\theta_i$ (Lemma~\ref{M-lem:typeclass}), and likewise $H(Q\mid\phi(Q))\le
 n\theta_j$. Section~\ref{sec:numerics} gives $\theta_i/\gamma<2\cdot10^{-5}$ and
 $\theta_j<\theta_i$, so $H(R\mid\phi(R)),H(Q\mid\phi(Q))\le L/50000$; this is
 the sufficient condition stated in~\PB{}(i). For~\PB{}(ii) take $p=1$, $k_1=L$ and (B1)
 with $n_1=n\le L$; then $H(R\mid\phi(R))\le n\theta_i\le L/20$. For~\PB{}(iii), $R-2Q$
-is a function of $(b,E)$ by \eqref{M-eq:digitid}, so $H(R-2Q)\le n+n\theta_E$;
-and $H(R)\ge H(b)=n$, $H(Q)\ge H(y)=n$ because $b$ and $y=b\oplus w$ are uniform
+is a function of $(z,E)$ by \eqref{M-eq:digitid}, so $H(R-2Q)\le n+n\theta_E$;
+and $H(R)\ge H(z)=n$, $H(Q)\ge H(y)=n$ because $z$ and $y=z\oplus w$ are uniform
 on $\{0,1\}^n$. Hence $H(R-2Q)-\frac12(H(R)+H(Q))\le n\theta_E<2L$. The
 remaining assertions of \Member~\ref{M-prop:member} are \IfMember{proved}{sketched} in
 Section~\ref{M-sec:proof} of the paper. \qed

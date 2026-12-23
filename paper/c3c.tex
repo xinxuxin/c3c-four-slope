@@ -106,42 +106,19 @@ sum--difference constant}
 Let $\Cth$ be the four-slope sum--difference constant of Katz and Tao: the
 least exponent $C$ such that $|A\stackrel{G}{-}B|\le
 \max\{|A|,|B|,|A\stackrel{G}{+}B|,|A\stackrel{G}{+}2B|\}^{C}$ for all finite
-sets $A,B$ of integers and all $G\subset A\times B$, or the least $C$ with
-$H(X-Y)\le C\max\{H(X),H(Y),H(X+Y),H(X+2Y)\}$ for integer random variables
-with finite joint support. Katz and Tao proved $\Cth\le7/4$. We prove that
-both versions of $\Cth$ are at least $1.699226404943128$. The construction
-lifts a residue law on $(\Z/2\Z)^n\times(\Z/4\Z)^{r}\times(\Z/5\Z)^{r'}$ to
-the integers by near-Gaussian noise and converts entropy into set sizes by a
-random linear hash. \IfGeneral{In the other direction we prove that every
-finitely supported integer law satisfies $(4+1/(125000\log_2N))H(X-Y)\le7M$,
-where $M$ is the largest of the four controlled entropies and $N\ge2$ is the
-number of values of $X-Y$. This is an additive gain of at most $1/125000$ bit
-over the Katz--Tao inequality $4H(X-Y)\le7M$; it does not improve the exponent
-$7/4$, and for sets it gives only a constant factor.}{In the other direction
-we sketch an argument, whose formal verification is in progress, that every
-finitely supported integer law satisfies $(4+1/(125000\log_2N))H(X-Y)\le7M$,
-where $M$ is the largest of the four controlled entropies and $N\ge2$ is the
-number of values of $X-Y$. This would be an additive gain of at most
-$1/125000$ bit over the Katz--Tao inequality $4H(X-Y)\le7M$; it would not
-improve the exponent $7/4$, and for sets it would give only a constant
-factor.} \IfCondTwo{Finally we prove two kinds of conditional upper bounds:
-$292/171$ for integer laws whose quotients by a vector of moduli are close to
-Gaussian, and strict upper bounds $1.702978620110$, $1.727607151844$ and
-$1.734435464403$ for the amplified rate of the entropy profile obtained by
-adding Gaussian coordinates to a residue law in one of three classes, together
-with the same numbers as non-strict upper bounds for the rates of the
-corresponding lift-and-hash constructions with one residue coordinate per
-Gaussian coordinate. These bounds concern the stated laws, profiles and
-constructions, not $\Cth$.}{Finally we prove
-strict upper bounds $1.702978620110$, $1.727607151844$ and $1.734435464403$
-for the amplified rate of the entropy profile obtained by adding Gaussian
-coordinates to a residue law in one of three classes, together with the same
-numbers as non-strict upper bounds for the rates of the corresponding
-lift-and-hash constructions with one residue coordinate per Gaussian
-coordinate, and we sketch, with formal verification in progress, a
-conditional bound $292/171$ for integer laws whose quotients by a vector of
-moduli are close to Gaussian. These bounds concern the stated laws, profiles
-and constructions, not $\Cth$.}
+sets $A,B$ of integers and all $G\subset A\times B$. Katz and Tao proved
+$\Cth\le7/4$. We prove that $\Cth$ is at least $1.699226404943128$, in this
+form and in its entropy form. The construction lifts a law on a product of
+cyclic groups of orders $2$, $4$ and $5$ to the integers by near-Gaussian
+noise and converts entropy into set sizes by a random linear hash.
+\IfGeneral{We also prove}{We also sketch, with formal verification in
+progress,} the inequality $(4+1/(125000\log_2N))H(X-Y)\le7M$ for finitely
+supported integer laws, where $M$ is the largest of the entropies of $X$, $Y$,
+$X+Y$, $X+2Y$ and $N\ge2$ is the number of values of $X-Y$; this is an
+additive gain over the Katz--Tao inequality $4H(X-Y)\le7M$ and does not improve
+the exponent $7/4$. Finally we give upper bounds for restricted classes of
+laws and constructions, $292/171$\IfCondTwo{}{ (sketched)} and three constants
+between $1.702$ and $1.735$; these are not bounds for $\Cth$.
 \end{abstract}
 
 \maketitle
@@ -164,14 +141,16 @@ for all such $A,B,G$, and let $\Cent$ be the infimum of the $C$ such that
  H(X-Y)\ \le\ C\max\{H(X),H(Y),H(X+Y),H(X+2Y)\}
 \end{equation}
 for all pairs of integer random variables $X,Y$ with finite joint support.
-Here $H$ is Shannon entropy in bits. Finite sets of reals and real random
-variables give the same two constants, by the encoding of
-\IfGeneral{Section~\ref{sec:support}}{Lemma~\ref{lem:encode}, since a finitely
-generated torsion-free abelian group is isomorphic to some $\Z^d$}; and the
-two constants are equal (see
+Here $H$ is Shannon entropy in bits. The two constants are equal (see
 \cite[Section~2]{GR} and \cite[Lemma~3]{PZ}), their common value being denoted
-$\Cth$. We use neither fact: each of our results is proved for the set
-version and for the entropy version separately.
+$\Cth$, and finite sets of reals or real random variables give the same
+constants (\IfGeneral{Section~\ref{sec:support}}{by Lemma~\ref{lem:encode},
+since a finitely generated torsion-free abelian group is isomorphic to some
+$\Z^d$}). We
+use neither fact: each result below is proved for both versions separately.
+Katz and Tao \cite{KT} proved $\Cth\le\frac74$. The largest lower bound listed
+in entry 3c of \cite{Cat} at the time of writing (22 December 2026) begins
+$1.674894211\ldots$ (Section~\ref{sec:background}).
 
 \begin{theorem}[Lower bound]\label{thm:main}
 Let $c_1=1.699226404943128$.
@@ -190,8 +169,11 @@ In fact $\Cent>c_1$.
 \end{theorem}
 
 \subsection{Upper bounds}
-Katz and Tao \cite{KT} proved $\Cth\le\frac74$. In entropy form their argument
-gives, for every pair with finite joint support,
+It is convenient to write $S=X+Y$ and $T=Y$. The four entropies in the maximum
+of \eqref{eq:entineq}, the \emph{tests}, are then those of $S-T$, $T$, $S$ and
+$S+T$, and the \emph{target} $H(X-Y)$ is the entropy of $S-2T$. In entropy
+form the argument of Katz and Tao gives, for every pair with finite joint
+support,
 \begin{equation}\label{eq:KTintro}
  H(X-Y)+3H(X,Y)\ \le\ 2H(X+Y)+2H(Y)+H(X+2Y)+2H(X)
 \end{equation}
@@ -203,24 +185,18 @@ real numbers $M,D,J$ with $M+D-J\ne0$ put
 If $(X,Y)$ has $D=H(X-Y)$ larger than $M=\max\{H(X),H(Y),H(X+Y),H(X+2Y)\}$
 and $J=H(X,Y)$, then Proposition~\ref{prop:amp} turns $(X,Y)$ into sets
 exhibiting $\Cth\ge\Phi(M,D,J)$; we call $\Phi(M,D,J)$ the \emph{amplified
-rate} of the law. If $M+D-J>0$ and $r>-1$, then
+rate} of the law. If $M+D-J>0$ and $\omega>-1$, then
 \begin{equation}\label{eq:hashform}
- \Phi(M,D,J)\le\frac{1+2r}{1+r}\iff D+rJ\le(1+2r)M .
+ \Phi(M,D,J)\le\frac{1+2\omega}{1+\omega}\iff D+\omega J\le(1+2\omega)M .
 \end{equation}
 
 Bronder \cite[Theorem~5.2]{Bro} shows that no finitely supported pair in
-any discrete abelian group with $M>0$ attains $D/M=7/4$. In his notation
-the four-corner inequality gives
-\[
- 4D+3Q_{\rm dec}+\max(I_{sxs},I_{xsx})
- \le 2H_x+2H_y+2H_s+H_t\le 7M,
-\]
-where $Q_{\rm dec}=J-D$ and the two mutual informations come from
-coupling copies along $X$ and $X+Y$. This statement gives no explicit
-gap in terms of $N=|\supp(X-Y)|$. For integer pairs,
-\IfGeneral{Theorem~\ref{thm:support} quantifies}{Remark~\ref{thm:support}
+any discrete abelian group with $M>0$ attains $D/M=7/4$; his statement gives
+no explicit gap in terms of the support size $N=|\supp(X-Y)|$. For integer
+pairs, \IfGeneral{Theorem~\ref{thm:support} quantifies}{Remark~\ref{thm:support}
 would quantify} this non-attainment by increasing the coefficient of $D$
-by $1/(125000\log_2 N)$ for $N\ge2$.
+by $1/(125000\log_2 N)$ for $N\ge2$. Section~\ref{sec:bronder} compares the
+two statements in more detail.
 
 \newcommand{\SupportSetup}{Let $X,Y$ be integer random variables with finite
 joint support; equivalently, let $(S,T)=(X+Y,Y)$, a finitely supported random
@@ -251,15 +227,13 @@ Katz--Tao inequality $7M\ge4h_D$:
 The exponent $7/(4+\epsilon_N)$ tends to $\frac74$ as $N\to\infty$, so
 Theorem~\ref{thm:support} does not improve the bound $\Cth\le\frac74$. For
 sets it gives no improvement of the exponent, only a constant factor:
-if $A,B\subset\Z$ are finite, $G\subset A\times B$,
-$K=\max\{|A|,|B|,|A\stackrel{G}{+}B|,|A\stackrel{G}{+}2B|\}$ and
-$|A\stackrel{G}{-}B|\ge2$, then
-$|A\stackrel{G}{-}B|\le2^{-1/500000}K^{7/4}$ (Corollary~\ref{cor:sets}). The
+if $A,B\subset\Z$ are finite, $G\subset A\times B$, $\mathcal N$ is as in
+Theorem~\ref{thm:main}(a) and $|A\stackrel{G}{-}B|\ge2$, then
+$|A\stackrel{G}{-}B|\le2^{-1/500000}\mathcal N^{7/4}$
+(Corollary~\ref{cor:sets}, where $\mathcal N$ is denoted $K$). The
 same holds for finite subsets of a torsion-free abelian group, for instance of
 $\R$ (Section~\ref{sec:support}); the argument does not apply to groups with
-torsion. The Lean formalization of Theorem~\ref{thm:support} and
-Corollary~\ref{cor:sets} covers $\Z$ and $\R$, but not a general torsion-free
-group.
+torsion.
 The proof bounds the Katz--Tao deficit, the difference of the two
 sides of \eqref{eq:KTintro}, from below by $\epsilon_Nh_D$. For an argument
 that only bounds this deficit from below, a factor of order $1/\log N$ cannot
@@ -300,23 +274,18 @@ equivalent to an additive improvement of the Katz--Tao inequality $7M\ge4h_D$:
 The exponent $7/(4+\epsilon_N)$ tends to $\frac74$ as $N\to\infty$, so these
 statements would not improve the bound $\Cth\le\frac74$. For sets they would
 give no improvement of the exponent, only a constant factor: if $A,B\subset\Z$
-are finite, $G\subset A\times B$,
-$K=\max\{|A|,|B|,|A\stackrel{G}{+}B|,|A\stackrel{G}{+}2B|\}$ and
+are finite, $G\subset A\times B$, $\mathcal N$ is as in
+Theorem~\ref{thm:main}(a) and
 $|A\stackrel{G}{-}B|\ge2$, then part~(a), applied to the uniform law on a
 subgraph of $G$ that contains exactly one pair with each difference, would give
-$|A\stackrel{G}{-}B|\le2^{-1/500000}K^{7/4}$ (Remark~\ref{cor:sets}). By Lemma~\ref{lem:encode} the
+$|A\stackrel{G}{-}B|\le2^{-1/500000}\mathcal N^{7/4}$ (Remark~\ref{cor:sets},
+where $\mathcal N$ is denoted $K$). By Lemma~\ref{lem:encode} the
 same would hold for finite subsets of a torsion-free abelian group, for
 instance of $\R$; the argument does not apply to groups with torsion. For an
 argument that only bounds the deficit $\Delta$ from below, a factor of order
-$1/\log N$ cannot be avoided: for $(S,T)$ uniform on $\{1,\dots,K\}^2$ the
-deficit stays bounded as $K\to\infty$, while $h_D\to\infty$.
+$1/\log N$ cannot be avoided: for $(S,T)$ uniform on $\{1,\dots,n\}^2$ the
+deficit stays bounded as $n\to\infty$, while $h_D\to\infty$.
 }
-
-For comparison, Bronder \cite[Theorem~4.4]{Bro} shows that $\Cth<7/4$
-is quantitatively equivalent to a uniform bound $\rho(E)\le C_0 K^{-\sigma}$
-for some $C_0,\sigma>0$ on his rectangle overlap statistic for all finite
-nonempty difference-injective integer graphs $E$. Here $K$ is the largest
-test projection size, denoted by $N$ in \cite{Bro}.
 
 \subsection{Classes of constructions}
 The construction behind Theorem~\ref{thm:main} is a lift of a law on a finite
@@ -342,10 +311,12 @@ profile} is
  \log(5-3u+4v),\,\log(1-u^2-v^2)\big).
 \]
 Its five single entries are $\frac12\log\sigma_F$, where $\sigma_F$ is the
-variance of $F(A,B)$ for the five forms $F$ above and a centred Gaussian pair
-$(A,B)$ with covariance matrix $\left(\begin{smallmatrix}1+u&-v\\-v&1-u
+variance of $F(\zeta_1,\zeta_2)$ for the five forms $F$ above and a centred
+Gaussian pair $(\zeta_1,\zeta_2)$ with covariance matrix
+$\left(\begin{smallmatrix}1+u&-v\\-v&1-u
 \end{smallmatrix}\right)$, and its joint entry is $\frac12\log$ of the
-determinant. So $P_G(u,v)$ is the profile of differential entropies of $(A,B)$
+determinant. So $P_G(u,v)$ is the profile of differential entropies of
+$(\zeta_1,\zeta_2)$
 minus $\frac12\log(2\pi e)$ on each single entry and $\log(2\pi e)$ on the
 joint entry; by \eqref{eq:shift} this shift does not change $\Phi$, and every
 nondegenerate covariance reduces to this form up to a scalar. For a residue
@@ -365,18 +336,18 @@ this coordinatewise to vectors.
 
 \emph{Rates of lifts.} Suppose that $\cG=\prod_{j<m}\Z/q_j\Z$ for integers
 $q_j\ge1$, so that there is exactly one residue coordinate for each of the $m$
-Gaussian coordinates. Let $\Gamma$ be a positive definite $2m\times2m$ matrix,
-put $\gamma(z)=\exp(-\frac12z^{\mathsf T}\Gamma^{-1}z)$ for
-$z\in\R^m\times\R^m$, and let $f_1,f_2,\dots$ be continuous functions with
-compact support such that $0\le f_n\le\gamma$, $f_n(0)>0$ and $f_n\to\gamma$
-pointwise. For $n,K\ge1$ the \emph{lift} of $(R,Q)$ is the finitely supported
-pair
+Gaussian coordinates. Let $\Gamma$ be a positive definite $2m\times2m$ matrix
+and let $f_1,f_2,\dots$ be continuous functions on $\R^m\times\R^m$ with
+compact support such that $f_n(0)>0$ and $0\le f_n(x)\le
+\exp(-\frac12x^{\mathsf T}\Gamma^{-1}x)$, with pointwise convergence to the
+right-hand side. For integers $n\ge1$ (the cutoff) and $K\ge1$ (the inverse
+mesh) the \emph{lift} of $(R,Q)$ is the finitely supported pair
 \[
- (S,T)=(\tilde R+q\odot A,\ \tilde Q+q\odot B)\in\Z^m\times\Z^m ,
+ (S,T)=(\tilde R+q\odot Z_1,\ \tilde Q+q\odot Z_2)\in\Z^m\times\Z^m ,
 \]
 where $\tilde R,\tilde Q\in\prod_j[0,q_j)$ are the representatives of $R,Q$,
-$q\odot A=(q_jA_j)_j$, and $(A,B)\in\Z^m\times\Z^m$ is independent of $(R,Q)$
-with $\Pr[(A,B)=x]$ proportional to $f_n(x/K)$. For a finitely supported law
+$q\odot Z_1=(q_jZ_{1,j})_j$, and the noise $(Z_1,Z_2)\in\Z^m\times\Z^m$ is
+independent of $(R,Q)$ with $\Pr[(Z_1,Z_2)=x]$ proportional to $f_n(x/K)$. For a finitely supported law
 on $\Z^m\times\Z^m$, a \emph{type-class ratio} is a limit, as the length $b$
 tends to infinity along rational laws converging to the given one, of
 $H(S_b-2T_b)/M_b$, where $(S_b,T_b)$ is uniform on a retained subset of one
@@ -386,8 +357,8 @@ has $2^{-o(b)}$ times the size of the cell, $M_b$ is the largest of the four
 test entropies of $(S_b,T_b)$, and $M_b\ge\delta b$ for a constant $\delta>0$.
 A \emph{rate} of the lift is a number $r=\lim_n\lim_Kx_{n,K}$, where
 $x_{n,K}$ is a type-class ratio of the lift at $(n,K)$ and both limits may be
-taken along subsequences. Remark~\ref{rem:layerR} gives the precise form of
-this definition and explains the order of the limits.
+taken along subsequences. Remark~\ref{rem:layerR} explains the order of the
+limits.
 
 \newcommand{\CondTwoSetup}{Let $L\ge1$ be an
 integer, let $q\in\Z_{>0}^L$ be a vector of moduli, and let $(S,T)$ be a random
@@ -498,7 +469,7 @@ asserted for their ratios.}
 Part~(a) and items (i)--(iii) of~(b) are proved in the supplement. The
 statement on rates in~(b) is deduced from items (i)--(iii) in the Lean
 formalization; Remark~\ref{rem:layerR} outlines the argument. The numbers
-in~(b) are values $(1+2r)/(1+r)$ for rational $r$ at which an explicit
+in~(b) are values $(1+2\omega)/(1+\omega)$ for rational $\omega$ at which an explicit
 inequality between entropies is certified, through \eqref{eq:hashform}; they
 are not claimed to be optimal for the classes. Items (i)--(iii) of~(b) are
 strict upper bounds, $\Phi(P')<C$, for the amplified rate of the lifted profile
@@ -507,7 +478,8 @@ same constant $C$, for rates of the concrete lifts defined above; strictness is
 not claimed for limits of rates. Neither is a bound for $\Cth$. In~(b), $D'>M'$ alone
 already gives $M'+D'-J'>0$ (Lemma~S1.1 of the supplement); the hypothesis
 $2M'>J'$ is the one of the formal statement. The constants in~(a) are in nats,
-and the margin $0.000048\,L$ in \eqref{eq:thmA} is used only in~(iii). The
+and the margin $0.000048\,L$ in \eqref{eq:thmA} is used only in~(iii). In~(a),
+$D$ denotes the random vector $S-2T$, not the number $D$ of \eqref{eq:Phi}. The
 class of laws covered by~(iii) is exactly the class of laws $(S',T')$ for which
 a parent $(S,T)$ satisfying \eqref{eq:thmA} and a number $b>0$ as in~(iii)
 exist.
@@ -523,8 +495,8 @@ exist.
 
 Items (i)--(iii) are proved in the supplement. The statement on rates is
 deduced from them in the Lean formalization; Remark~\ref{rem:layerR} outlines
-the argument. The numbers in the theorem are values $(1+2r)/(1+r)$ for
-rational $r$ at which an explicit inequality between entropies is certified,
+the argument. The numbers in the theorem are values $(1+2\omega)/(1+\omega)$ for
+rational $\omega$ at which an explicit inequality between entropies is certified,
 through \eqref{eq:hashform}; they are not claimed to be optimal for the
 classes. Items (i)--(iii) are strict upper bounds, $\Phi(P')<C$, for the
 amplified rate of the lifted profile $P'$. The statement on rates is a
@@ -555,32 +527,13 @@ definite $\Sigma$, where $g_J=\ln(2\pi e)+\frac12\ln\det\Sigma$. Adding, and
 using (A1) for $0.145\rho_s$ and (A2) for the test terms
 $q_F=Lg_F-\Delta_F$, gives \eqref{eq:thmA} with the margin
 $(0.145\cdot0.383-0.0557+0.0001168)L<-0.000048\,L$. Part~(ii) follows by
-\eqref{eq:hashform} with $r=2.42$, since $(1+2r)/(1+r)=\frac{292}{171}$, and
+\eqref{eq:hashform} with $\omega=2.42$, since
+$(1+2\omega)/(1+\omega)=\frac{292}{171}$, and
 part~(iii) by bounding the tests by $M_e$ in \eqref{eq:thmA} and using the
-margin $0.000048\,L$ to absorb the error $(2+3r)\eta L\le9.26\cdot
-4\cdot10^{-6}L$. The detailed argument is not included in this version.
+margin $0.000048\,L$ to absorb the error $(2+3\omega)\eta L\le9.26\cdot
+4\cdot10^{-6}L$. The detailed argument is not included here.
 \end{remark}
 }
-
-\emph{Comparison with Bronder.}
-For every finitely supported integer pair with $1<D/M\le1.707036313$,
-Bronder \cite[Theorem~3.1]{Bro} constructs a finitely supported integer pair with strictly larger ratio. This requires no hypothesis on
-quotients or residues. The endpoint is a threshold for improvement,
-not an upper bound. Numerically,
-\[
- 1.702978620110 < 1.707036313 < 292/171 < 1.727607151844 < 1.734435464403 .
-\]
-The bound $292/171$ in \IfCondTwo{Theorem~\ref{thm:classes}(a)}{%
-Remark~\ref{rem:cond292}} \IfCondTwo{controls}{would control} the ratio and,
-when defined as above, the amplified rate under (A1) and (A2).
-The three bounds in Theorem~\ref{thm:classes}\PB{} concern lifted profiles.
-They allow nonuniform residues subject to their respective class hypotheses.
-Bronder \cite[Proposition~5.1]{Bro} assumes a uniform law on a coset
-of a nontrivial finite subgroup of the square of an abelian group. He
-bounds the unlifted $D/M$ by $3/2$, or $4/3$ without $2$-torsion.
-These smaller numbers apply before lifting or amplification. The coset condition
-places no restriction on the number of Gaussian coordinates or on quotient
-entropy deficits.
 
 \begin{remark}[Profiles and rates]\label{rem:layerR}
 The rates in Theorem~\ref{thm:classes}\PB{} are limits taken in the
@@ -591,14 +544,12 @@ law, with a common random linear hash as in Proposition~\ref{prop:amp}; then
 the mesh limit $K\to\infty$ is taken at the fixed cutoff, and then the cutoff
 limit $n\to\infty$; finally the limit over blocks is taken, which is the
 limit $r_i\to r$ in the theorem. Subsequences may be used in the two lift
-limits. The formal definition is \texttt{C3c.LayerR.Assembly.BroadRate}, and
-the three bounds are \texttt{C3c.LayerR.Assembly.binary\_rate},
-\texttt{product\_rate} and \texttt{excess\_rate}. In outline: if, up to the
+limits. In outline: if, up to the
 common shifts of \eqref{eq:shift}, the profiles of the laws along which the
 limits are taken converge to a profile $P$ at which one of the linear
 functionals used in the proofs of items (i)--(iii) is negative, with
-parameter $\rho$ (this implies $D+\rho J<(1+2\rho)M$), then every limit of
-type-class ratios is at most $(1+2\rho)/(1+\rho)$; as $K\to\infty$ and then $n\to\infty$, the profile of
+parameter $\omega$ (this implies $D+\omega J<(1+2\omega)M$), then every limit of
+type-class ratios is at most $(1+2\omega)/(1+\omega)$; as $K\to\infty$ and then $n\to\infty$, the profile of
 the lift, shifted by the profile of the noise, converges to $\pi(R,Q)$ plus
 the profile of a Gaussian pair with covariance $\Gamma$; the Gaussian part is
 dominated by $m\,P_G(u,v)$ at a single point $u^2+v^2<1$; and the class
@@ -610,17 +561,16 @@ coordinate; residue groups that need more cyclic factors than there are
 Gaussian coordinates are not covered. Type-class cells whose normalized test
 entropy tends to $0$ are excluded by the definition of rates, and no bound is
 asserted for them. The conclusions are non-strict. The formal statements are
-somewhat more general than Theorem~\ref{thm:classes}\PB{}: the noise $(A,B)$
-may be restricted to a sublattice of finite index in $\Z^m\times\Z^m$, in
-which case the class hypotheses are imposed on effective residues, which
-coincide with $(R,Q)$ for the full lattice (\texttt{top\_classes}); and in the
+somewhat more general than Theorem~\ref{thm:classes}\PB{}: the noise
+$(Z_1,Z_2)$ may be restricted to a sublattice of finite index in
+$\Z^m\times\Z^m$, in which case the class hypotheses are imposed on effective
+residues, which coincide with $(R,Q)$ for the full lattice; and in the
 product class independent products of such lifts with finite blocks lifted by
-binomial noise $\Bin(K,\frac12)$, with $K$ even and $K\ge2^{20}$, are also
-allowed. Every lift as above has a rate in $[0,2]$
-(\texttt{Lift.exists\_broadRate}), so the hypothesis that $r_i$ is a rate is
-not vacuous. The proof of Theorem~\ref{thm:main} does not pass through these
-limits: it replaces the Gaussian by explicit binomial noise with explicit
-$O(1/N)$ errors (Section~\ref{sec:noise}).
+binomial noise $\Bin(K',\frac12)$, with $K'$ even and $K'\ge2^{20}$, are also
+allowed. Every lift as above has a rate in $[0,2]$, so the hypothesis that
+$r_i$ is a rate is not vacuous. The proof of Theorem~\ref{thm:main} does not
+pass through these limits: it replaces the Gaussian by explicit binomial noise
+of scale $N$ with explicit $O(1/N)$ errors (Section~\ref{sec:noise}).
 \end{remark}
 
 \IfCondTwo{%
@@ -643,12 +593,12 @@ broad and sufficiently finely truncated discretized Gaussian.
 \subsection{Discussion}
 \IfMember{The residue law of the construction of Theorem~\ref{thm:main} lies
 in each of the three classes of Theorem~\ref{thm:classes}\PB{}, and its lifted
-profiles have amplified rates whose lower limit is at least the certified rate
-(Proposition~\ref{prop:member}).}{We expect that the residue law of the
+profiles have amplified rates whose lower limit is at least the number
+$\Phi_*>c_1$ of \eqref{eq:numerics} (Proposition~\ref{prop:member}).}{We expect that the residue law of the
 construction of Theorem~\ref{thm:main} lies in each of the three classes of
 Theorem~\ref{thm:classes}\PB{}, and that its lifted profiles have amplified
-rates whose lower limit is at least the certified rate
-(Remark~\ref{prop:member}, whose formal verification is in progress).} In this construction each of the two inputs
+rates whose lower limit is at least the number $\Phi_*>c_1$ of
+\eqref{eq:numerics} (Remark~\ref{prop:member}, whose formal verification is in progress).} In this construction each of the two inputs
 is determined by its image in a group of exponent~$2$ up to a small conditional
 entropy, and the residues are lifted by independent Gaussian-like noise.
 Part~\PB{}(i) shows that every lifted profile with this property, with
@@ -665,19 +615,62 @@ moduli are close to Gaussian}.
 Some restriction on the residue law is necessary for bounds of this kind: the
 supremum of $\Phi(P')$ over all lifted profiles with $D'>M'$ is at least
 $\Cent$. Indeed, for a finitely supported integer law $\mu$ with
-$D(\mu)>M(\mu)$, the map of Lemma~\ref{lem:encode} followed by reduction modulo
+$D(\mu)>M(\mu)$, the map of Lemma~\ref{lem:encode}, with the base $\Delta$
+chosen there, followed by reduction modulo
 $\Delta^n$ embeds $n$ independent copies of $\mu$ into the cyclic group
 $\Z/\Delta^n\Z$, injectively on the values of every form, so the profile of
 the image is $n$ times that of $\mu$; adding $P_G(0,0)$ changes it by a
 bounded amount, so $\Phi$ of these lifted profiles tends to
 $\Phi(M(\mu),D(\mu),J(\mu))$, and $\Phi(M,D,J)-D/M=(J-D)(D-M)/(M(M+D-J))\ge0$.
-The best upper bound for $\Cth$ remains the Katz--Tao bound $\frac74$.
+None of the results of this paper improves the Katz--Tao bound
+$\Cth\le\frac74$.
 
-\subsection{Background}
+\subsection{Comparison with Bronder's work}\label{sec:bronder}
+In the notation of \cite{Bro}, the four-corner inequality behind
+\cite[Theorem~5.2]{Bro} reads
+\[
+ 4D+3Q_{\rm dec}+\max(I_{sxs},I_{xsx})
+ \le 2H_x+2H_y+2H_s+H_t\le 7M,
+\]
+where $Q_{\rm dec}=J-D$ and the two mutual informations come from
+coupling copies along $X$ and $X+Y$. This yields non-attainment of $D/M=7/4$
+but no explicit gap in terms of $N=|\supp(X-Y)|$;
+\IfGeneral{Theorem~\ref{thm:support} gives}{Remark~\ref{thm:support} would
+give} such a gap for integer pairs. Bronder \cite[Theorem~4.4]{Bro} also shows
+that $\Cth<7/4$ is quantitatively equivalent to a uniform bound
+$\rho(G)\le C_0\mathcal N^{-\sigma}$, for some $C_0,\sigma>0$, on his rectangle
+overlap statistic for all finite nonempty difference-injective graphs
+$G\subset\Z\times\Z$; here $\mathcal N$ is as in Theorem~\ref{thm:main}(a),
+denoted by $N$ in \cite{Bro}.
+
+For every finitely supported integer pair with $1<D/M\le1.707036313$,
+Bronder \cite[Theorem~3.1]{Bro} constructs a finitely supported integer pair
+with strictly larger ratio. This requires no hypothesis on
+quotients or residues. The endpoint is a threshold for improvement,
+not an upper bound. Numerically,
+\[
+ 1.702978620110 < 1.707036313 < 292/171 < 1.727607151844 < 1.734435464403 .
+\]
+The bound $292/171$ in \IfCondTwo{Theorem~\ref{thm:classes}(a)}{%
+Remark~\ref{rem:cond292}} \IfCondTwo{controls}{would control} the ratio and,
+when defined as above, the amplified rate under (A1) and (A2).
+The three bounds in Theorem~\ref{thm:classes}\PB{} concern lifted profiles.
+They allow nonuniform residues subject to their respective class hypotheses.
+Bronder \cite[Proposition~5.1]{Bro} assumes a uniform law on a coset
+of a nontrivial finite subgroup of the square of an abelian group. He
+bounds the unlifted $D/M$ by $3/2$, or $4/3$ without $2$-torsion.
+These smaller numbers apply before lifting or amplification. The coset condition
+places no restriction on the number of Gaussian coordinates or on quotient
+entropy deficits.
+
+Bronder's accompanying Lean~4.36.0 development formalizes the
+shared-difference multiplicity result \cite[Theorem~4.1]{Bro}.
+
+\subsection{Background}\label{sec:background}
 Sum--difference inequalities of this type entered the Kakeya problem through
 Bourgain's arithmetic approach: for $|A|,|B|,|A\stackrel{G}{+}B|\le N$ he
 improved the trivial bound $|A\stackrel{G}{-}B|\le N^2$ to $N^{2-1/13}$ and
-deduced new bounds for the dimension of Besicovitch sets (see \cite{KT}). Katz
+deduced bounds for the dimension of Besicovitch sets (see \cite{KT}). Katz
 and Tao \cite{KT} improved the exponent to $2-\frac16$, and to $2-\frac14$
 under the additional hypothesis $|A\stackrel{G}{+}2B|\le N$; that is,
 $\Cth\le\frac74$. They deduced that Besicovitch sets in $\R^n$ have Hausdorff
@@ -694,10 +687,8 @@ number of slopes is bounded.
 
 At the time of writing (22 December 2026), entry 3c in \cite{Cat} lists
 $7/4$ as the upper bound. Its largest listed lower bound begins
-$1.674894211\ldots$, displayed as $1.674894211$ in the index.
-Bronder's integer construction \cite[Theorem~2.2]{Bro} also gives these
-leading digits. His accompanying Lean~4.36.0 development formalizes
-the shared-difference multiplicity result \cite[Theorem~4.1]{Bro}.
+$1.674894211\ldots$, displayed as $1.674894211$ in the index; Bronder's
+construction \cite[Theorem~2.2]{Bro} also gives these leading digits.
 Theorem~\ref{thm:main} exceeds the listed lower bounds by more than $0.024$.
 
 \subsection{Organization}
@@ -714,15 +705,15 @@ inequalities used in Parts~I and~II and how they are certified.}{Part~II,
 Section~\ref{sec:KT}, records the Katz--Tao inequality with its error terms,
 which is used in the sketch of Remark~\ref{thm:support} and in the
 supplement; the detailed argument for Remark~\ref{thm:support} is not
-included in this version. Appendix~\ref{app:cert} lists the numerical
+included here. Appendix~\ref{app:cert} lists the numerical
 inequalities used in Part~I and how they are certified.} The supplement
 proves Theorem~\ref{thm:classes} and the part of
 \Member~\ref{prop:member} not \IfMember{proved}{sketched} in Section~\ref{sec:proof}.
 
 \section{Outline of the lower bound}\label{sec:outline}
 
-Put $S=X+Y$ and $T=Y$. Then $X=S-T$, $Y=T$, $X+Y=S$, $X+2Y=S+T$ and
-$X-Y=S-2T$. We call $S$, $T$, $S+T$, $S-T$ the \emph{tests} and $S-2T$ the
+As in Section~\ref{sec:intro}, put $S=X+Y$ and $T=Y$. Then $X=S-T$, $Y=T$,
+$X+Y=S$, $X+2Y=S+T$ and $X-Y=S-2T$. We call $S$, $T$, $S+T$, $S-T$ the \emph{tests} and $S-2T$ the
 \emph{target}. For a law of $(S,T)$ let $M$ be the largest test entropy, $D$
 the target entropy and $J=H(S,T)$.
 
@@ -748,7 +739,9 @@ entropy, costs nothing. The plain ratio $D/M$ has no such invariance.
 \emph{Noise.} Our law has a large component of this kind: a pair $(Z_1,Z_2)$ of
 integer random variables, built from independent binomials, that is close to a
 centred Gaussian with covariance
-$\frac N4\left(\begin{smallmatrix}1+u&-x\\-x&1-u\end{smallmatrix}\right)$. For a
+$\frac N4\left(\begin{smallmatrix}1+u&-x\\-x&1-u\end{smallmatrix}\right)$, where
+the noise scale $N$ is a large even integer (in this section and in Part~I,
+$N$ is this scale, not the support size of Theorem~\ref{thm:support}). For a
 form $\lambda_1Z_1+\lambda_2Z_2$ the entropy is approximately
 $g+\frac12\log\sigma$, where $g=\frac12\log(2\pi eN/4)$ and
 $\sigma=(1+u)\lambda_1^2-2x\lambda_1\lambda_2+(1-u)\lambda_2^2$. Thus
@@ -759,17 +752,18 @@ $\frac12\log\sigma$ count. Noise alone is poor: it is smallest on the tests
 $S,T$, and larger on $S\pm T$.
 
 \emph{The residue law.} The residue law of Section~\ref{sec:residue} has the
-opposite profile. It is built from a uniform string $b\in\{0,1\}^n$, a sparse
+opposite profile. It is built from a uniform string $z\in\{0,1\}^n$, a sparse
 mask $w$, and two much sparser correction strings $i$ and $j$; the inputs are
-the integer digit strings $A=b+2(1-2b)i$ and $B=y+2(1-2y)j$ with $y=b\oplus w$,
-reduced by a homomorphism
+the integer digit strings $\hat R=z+2(1-2z)i$ and $\hat Q=y+2(1-2y)j$ with
+$y=z\oplus w$, reduced to residues $R=\Pi(\hat R)$ and $Q=\Pi(\hat Q)$ by a
+homomorphism
 $\Pi:\Z^n\to(\Z/2\Z)^n\times(\Z/4\Z)^{r_4}\times(\Z/5\Z)^{r_5}$ whose last two
 components are random linear maps. Each input has entropy only slightly above
-$n$. Modulo $2$ the sum $A+B$ reduces to the mask $w$, and the random rows add
-at most $r_4+r_5\log5$ further bits; the difference is a function of the
-sparse digit string $A-B$. The target is
-$A-2B=-b+2(1-2b)E$ for an explicit sparse string $E$: modulo $2$ it reveals
-$b$, and then the rows modulo $4$, which see $E$ modulo $2$, and the rows
+$n$. Modulo $2$ the sum $\hat R+\hat Q$ reduces to the mask $w$, and the
+random rows add at most $r_4+r_5\log5$ further bits; the difference is a
+function of the sparse digit string $\hat R-\hat Q$. The target is
+$\hat R-2\hat Q=-z+2(1-2z)E$ for an explicit sparse string $E$ (not the excess
+of Theorem~\ref{thm:classes}): modulo $2$ it reveals $z$, and then the rows modulo $4$, which see $E$ modulo $2$, and the rows
 modulo $5$, which see $E$ itself, together recover $E$. So the target gains
 the entropy of $E$ over the tests $S,T$, at the cost of $r_4+r_5\log5\approx
 nH(E_1)$ bits in the test $S+T$. The lift of Section~\ref{sec:lift} adds
@@ -780,8 +774,12 @@ interact only through bounded carries.
 A sparse mask lets the target gain
 more than the tests $S\pm T$ lose once the noise is rebalanced by $x$, $u$ and
 $\gamma$. With the law of Table~\ref{tab:law} and the parameters
-\eqref{eq:param} the normalized profile has the amplified rate
-$\Phi_*=1.6992264049431282166\ldots$ of \eqref{eq:numerics}.
+\eqref{eq:param}, and after the shift \eqref{eq:shift} removes the noise
+constant $g$, the profile per residue digit has all four tests
+approximately $1.0000176$, target $D_*\approx3.1923$ and joint entropy
+$J_*\approx1.0570$ (Appendix~\ref{app:cert}). Its amplified rate is
+$\Phi_*=(2D_*-J_*)/(M_*+D_*-J_*)=1.6992264049431282166\ldots$, the number of
+\eqref{eq:numerics}.
 
 \section{Notation and preliminaries}\label{sec:prelim}
 
@@ -1075,21 +1073,21 @@ For every integer $l\ge1$,
 \end{lemma}
 
 \begin{proof}
-Let $\pi_j=\Prob(\Bin(2l,\frac12)=l+j)$. By Wallis' formula
-$\pi_0=\frac2\pi\int_0^{\pi/2}\cos^{2l}u\,du$. Since $\cos u\le e^{-u^2/2}$ for
+Let $p_j=\Prob(\Bin(2l,\frac12)=l+j)$. By Wallis' formula
+$p_0=\frac2\pi\int_0^{\pi/2}\cos^{2l}u\,du$. Since $\cos u\le e^{-u^2/2}$ for
 $0\le u\le\pi/2$,
 \[
- \pi_0\ \le\ \frac2\pi\int_0^\infty e^{-lu^2}\,du\ =\ (\pi l)^{-1/2}.
+ p_0\ \le\ \frac2\pi\int_0^\infty e^{-lu^2}\,du\ =\ (\pi l)^{-1/2}.
 \]
 For $1\le j\le l$,
 \[
- \ln\frac{\pi_j}{\pi_0}=\sum_{i=1}^{j}\ln\frac{l+1-i}{l+i}
+ \ln\frac{p_j}{p_0}=\sum_{i=1}^{j}\ln\frac{l+1-i}{l+i}
  =-2\sum_{i=1}^{j}\artanh\frac{i-\frac12}{l+\frac12}
  \ \le\ -\frac{2}{l+\frac12}\sum_{i=1}^j\big(i-\tfrac12\big)
  =-\frac{j^2}{l+\frac12},
 \]
 using $\artanh y\ge y$ for $0\le y<1$; by symmetry the same bound holds for
-$-l\le j\le-1$. Hence $-\ln\pi_j\ge\frac12\ln(\pi l)+j^2/(l+\frac12)$ for all
+$-l\le j\le-1$. Hence $-\ln p_j\ge\frac12\ln(\pi l)+j^2/(l+\frac12)$ for all
 $j$. Taking the expectation and using that the variance is $l/2$, the entropy
 in nats is at least
 \[
@@ -1145,7 +1143,8 @@ From now on we fix the exact decimals
 \end{gathered}
 \end{equation}
 Let $N$ be a positive multiple of $2\cdot10^{18}$, so that $(1+u-x)N$,
-$(1-u-x)N$ and $xN$ are positive even integers. Let
+$(1-u-x)N$ and $xN$ are positive even integers. (In Part~I, $N$ is this noise
+scale, not the support size of Theorem~\ref{thm:support}.) Let
 $\xi_1\sim\Bin((1+u-x)N,\frac12)$, $\xi_2\sim\Bin((1-u-x)N,\frac12)$ and
 $\xi_3\sim\Bin(xN,\frac12)$ be independent, and put
 \begin{equation}\label{eq:noise}
@@ -1224,12 +1223,12 @@ by Appendix~\ref{app:cert}.
 
 \section{The residue law}\label{sec:residue}
 
-Let $\pi$ be the law of a triple $(w,i,j)$ given by Table~\ref{tab:law}; the
+Let $\mu_0$ be the law of a triple $(w,i,j)$ given by Table~\ref{tab:law}; the
 masses are integers divided by $10^{18}$, and the entry $(0,0,0)$ completes the
 total to $1$.
 
 \begin{table}[ht]
-\caption{The law $\pi$ of $(w,i,j)$, in units of $10^{-18}$.}\label{tab:law}
+\caption{The law $\mu_0$ of $(w,i,j)$, in units of $10^{-18}$.}\label{tab:law}
 \begin{tabular}{rrrr@{\qquad}rrrr}
 \toprule
 $w$&$i$&$j$&mass&$w$&$i$&$j$&mass\\
@@ -1243,28 +1242,29 @@ $1$&$0$&$1$&$56{,}540{,}717$ & $0$&$0$&$0$&$993{,}373{,}857{,}616{,}764{,}097$\\
 \end{tabular}
 \end{table}
 
-For $(w,i,j)$ in the support of $\pi$ and $b\in\{0,1\}$ put $y=b\oplus w$
+For $(w,i,j)$ in the support of $\mu_0$ and $z\in\{0,1\}$ put $y=z\oplus w$
 (addition modulo $2$) and
 \begin{equation}\label{eq:digits}
- A=b+2(1-2b)i,\qquad B=y+2(1-2y)j,\qquad
+ \hat R=z+2(1-2z)i,\qquad \hat Q=y+2(1-2y)j,\qquad
  E=\begin{cases} i-2j,& w=0,\\ i+2j-1,& w=1.\end{cases}
 \end{equation}
 A direct check of the sixteen cases gives
 \begin{equation}\label{eq:digitid}
- A-2B=-b+2(1-2b)E,\qquad A\equiv b,\quad B\equiv y,\quad A+B\equiv w
+ \hat R-2\hat Q=-z+2(1-2z)E,\qquad \hat R\equiv z,\quad \hat Q\equiv y,\quad \hat R+\hat Q\equiv w
  \pmod 2 .
 \end{equation}
 On the support, $i\in\{-1,0,1\}$, $j\in\{0,1\}$ and $E\in\{-2,-1,0,1\}$. Hence
-for two values with the same $b$ the differences $2(1-2b)(i-i')$,
-$2(1-2y)(j-j')$ and $2(1-2b)(E-E')$ lie in $\{0,\pm2,\pm4,\pm6\}$, and are
-nonzero modulo $5$ unless they vanish.
+for two values with the same $z$ the differences $2(1-2z)(i-i')$,
+$2(1-2y)(j-j')$ and $2(1-2z)(E-E')$ lie in $\{0,\pm2,\pm4,\pm6\}$, and are
+nonzero modulo $5$ unless they vanish. (The digit string $E$ is unrelated to
+the excess $E$ of Theorem~\ref{thm:classes}.)
 
-Let $(w,i,j,b)$ have the law $\pi\otimes\mathrm{Bernoulli}(\frac12)$ and put
+Let $(w,i,j,z)$ have the law $\mu_0\otimes\mathrm{Bernoulli}(\frac12)$ and put
 \begin{equation}\label{eq:theta}
 \begin{gathered}
  \theta_i=H(i),\quad\theta_j=H(j),\quad\theta_w=H(w),\quad\theta_E=H(E),\quad
  \theta_{\bar E}=H(E\bmod2),\\
- \theta_U=H(w,i,j),\quad\theta_-=H(A-B).
+ \theta_U=H(w,i,j),\quad\theta_-=H(\hat R-\hat Q).
 \end{gathered}
 \end{equation}
 Appendix~\ref{app:cert} gives enclosures of these numbers and the inequalities
@@ -1276,9 +1276,9 @@ Appendix~\ref{app:cert} gives enclosures of these numbers and the inequalities
 \subsection*{Strings}
 Let $n$ be a positive multiple of $10^{18}$; we call such $n$
 \emph{admissible}. Let $(w,i,j)$ be uniform on the type class
-$T_n(\pi)\subset(\{0,1\}\times\{-1,0,1\}\times\{0,1\})^n$, and let
-$b\in\{0,1\}^n$ be uniform and independent of it. Define $y,A,B,E$
-coordinatewise by \eqref{eq:digits}; thus $A,B,E\in\Z^n$, and
+$T_n(\mu_0)\subset(\{0,1\}\times\{-1,0,1\}\times\{0,1\})^n$, and let
+$z\in\{0,1\}^n$ be uniform and independent of it. Define $y,\hat R,\hat Q,E$
+coordinatewise by \eqref{eq:digits}; thus $\hat R,\hat Q,E\in\Z^n$, and
 \eqref{eq:digitid} holds coordinatewise. Put
 \[
  r_4=\big\lceil n\theta_E/2+n^{2/3}\big\rceil,\qquad
@@ -1292,10 +1292,10 @@ homomorphism
 \]
 where $\Psi_2v$ is computed in $\Z^{r_4}$, and put
 \[
- R=\Pi(A),\qquad Q=\Pi(B).
+ R=\Pi(\hat R),\qquad Q=\Pi(\hat Q).
 \]
 Linear forms in $(R,Q)$ are computed in $\cG$; since $\Pi$ is a homomorphism,
-$F(R,Q)=\Pi(F(A,B))$ for each form $F$.
+$F(R,Q)=\Pi(F(\hat R,\hat Q))$ for each form $F$.
 
 \begin{lemma}[Upper bounds]\label{lem:resupper}
 For all matrices $\Psi_2,\Psi_5$,
@@ -1310,15 +1310,15 @@ For all matrices $\Psi_2,\Psi_5$,
 By Lemma~\ref{lem:typeclass} the strings $i$, $j$, $w$ and $(w,i,j)$ are
 uniform on type classes of sizes at most $2^{n\theta_i}$, $2^{n\theta_j}$,
 $2^{n\theta_w}$ and $2^{n\theta_U}$, and each coordinate
-$(w_k,i_k,j_k,b_k)$ has the law $\pi\otimes\mathrm{Bernoulli}(\frac12)$. Now
-$R$ is a function of $A$, hence of $(b,i)$, so $H(R)\le H(b)+H(i)\le
+$(w_k,i_k,j_k,z_k)$ has the law $\mu_0\otimes\mathrm{Bernoulli}(\frac12)$. Now
+$R$ is a function of $\hat R$, hence of $(z,i)$, so $H(R)\le H(z)+H(i)\le
 n+n\theta_i$; likewise $Q$ is a function of $(y,j)$, and $(R,Q)$ is a function
-of $(b,w,i,j)$. The binary component of $R+Q=\Pi(A+B)$ is $(A+B)\bmod2=w$.
-Given $w$, the second component $\Psi_2(A+B)\bmod4$ reduces modulo $2$ to
+of $(z,w,i,j)$. The binary component of $R+Q=\Pi(\hat R+\hat Q)$ is $(\hat R+\hat Q)\bmod2=w$.
+Given $w$, the second component $\Psi_2(\hat R+\hat Q)\bmod4$ reduces modulo $2$ to
 $\Psi_2w\bmod2$, so it lies in a coset of $2(\Z/4\Z)^{r_4}$, which has $2^{r_4}$
 elements; the third component takes at most $5^{r_5}$ values. Hence
-$H(R+Q)\le H(w)+r_4+r_5\log5$. Finally $R-Q=\Pi(A-B)$ is a function of the
-string $A-B$, and by subadditivity $H(A-B)\le\sum_kH(A_k-B_k)=n\theta_-$.
+$H(R+Q)\le H(w)+r_4+r_5\log5$. Finally $R-Q=\Pi(\hat R-\hat Q)$ is a function of the
+string $\hat R-\hat Q$, and by subadditivity $H(\hat R-\hat Q)\le\sum_kH(\hat R_k-\hat Q_k)=n\theta_-$.
 \end{proof}
 
 \begin{lemma}[Decoding]\label{lem:decode}
@@ -1340,13 +1340,13 @@ $\Prob(\Psi_5v\equiv0\bmod5)=5^{-r_5}$; and if $v\in\Z^n$ has some odd
 coordinate, then $\Prob(\Psi_2(2v)\equiv0\bmod4)=\Prob(\Psi_2v\equiv0\bmod2)=
 2^{-r_4}$; the two matrices are independent.
 
-\emph{Target.} By \eqref{eq:digitid}, $R-2Q=\Pi(-b+2(1-2b)E)$ is a function of
-$(b,E)$. By Lemma~\ref{lem:typeclass}, $E$ is uniform on a type class
+\emph{Target.} By \eqref{eq:digitid}, $R-2Q=\Pi(-z+2(1-2z)E)$ is a function of
+$(z,E)$. By Lemma~\ref{lem:typeclass}, $E$ is uniform on a type class
 $\mathcal E$ with $\log|\mathcal E|\ge n\theta_E-4\log(e\sqrt n)$, so
-$(b,E)$ is uniform on $\{0,1\}^n\times\mathcal E$ and $H(b,E)\ge
-n(1+\theta_E)-4\log(e\sqrt n)$. Let $(b',E')$ be in the fibre of $(b,E)$. The
-binary component of $\Pi$ gives $b'=b$. If $E'\ne E$, then
-$v=2(1-2b)(E-E')$ has a coordinate in $\{\pm2,\pm4,\pm6\}$, which is not
+$(z,E)$ is uniform on $\{0,1\}^n\times\mathcal E$ and $H(z,E)\ge
+n(1+\theta_E)-4\log(e\sqrt n)$. Let $(z',E')$ be in the fibre of $(z,E)$. The
+binary component of $\Pi$ gives $z'=z$. If $E'\ne E$, then
+$v=2(1-2z)(E-E')$ has a coordinate in $\{\pm2,\pm4,\pm6\}$, which is not
 divisible by $5$; and if moreover $E'\not\equiv E\pmod 2$, then $v/2$ has an odd
 coordinate. The strings $E'\in\mathcal E$ with $E'\equiv E\pmod 2$ form a fibre
 of the reduction modulo $2$, which maps $\mathcal E$ onto a type class of
@@ -1362,15 +1362,15 @@ the expected size of the fibre is at most
 since $r_4\ge n\theta_E/2+n^{2/3}$ and $r_5\log5\ge n\theta_E/2+n^{2/3}$. By
 \eqref{eq:decodecond}, $\delta_n\to0$.
 
-\emph{Joint.} The pair $(R,Q)$ is a function of $(b,w,i,j)$, which is uniform on
-$\{0,1\}^n\times T_n(\pi)$, so $H(b,w,i,j)\ge n(1+\theta_U)-8\log(e\sqrt n)$.
-Let $(b',w',i',j')$ be in the fibre of $(b,w,i,j)$. The binary components of
-$\Pi$ give $b'=b$ and $y'=y$, hence $w'=w$. If $i'\ne i$, then
-$v=A-A'=2(1-2b)(i-i')$ has a coordinate in $\{\pm2,\pm4\}$, and the fibre
+\emph{Joint.} The pair $(R,Q)$ is a function of $(z,w,i,j)$, which is uniform on
+$\{0,1\}^n\times T_n(\mu_0)$, so $H(z,w,i,j)\ge n(1+\theta_U)-8\log(e\sqrt n)$.
+Let $(z',w',i',j')$ be in the fibre of $(z,w,i,j)$. The binary components of
+$\Pi$ give $z'=z$ and $y'=y$, hence $w'=w$. If $i'\ne i$, then
+$v=\hat R-\hat R'=2(1-2z)(i-i')$ has a coordinate in $\{\pm2,\pm4\}$, and the fibre
 condition requires $\Psi_5v\equiv0\bmod5$; if $i'=i$ and $j'\ne j$, the same
-holds with $B-B'=2(1-2y)(j-j')$. The number of pairs $(i',j')$ with
-$(w,i',j')\in T_n(\pi)$ is $|T_n(\pi)|/|T_n(\pi_w)|\le(e\sqrt n)^2
-2^{n(\theta_U-\theta_w)}$ by Lemma~\ref{lem:typeclass}, where $\pi_w$ is the law
+holds with $\hat Q-\hat Q'=2(1-2y)(j-j')$. The number of pairs $(i',j')$ with
+$(w,i',j')\in T_n(\mu_0)$ is $|T_n(\mu_0)|/|T_n(\mu_{0,w})|\le(e\sqrt n)^2
+2^{n(\theta_U-\theta_w)}$ by Lemma~\ref{lem:typeclass}, where $\mu_{0,w}$ is the law
 of $w$. Hence the expected size of the fibre is at most
 \[
  1+e^2n\,2^{n(\theta_U-\theta_w-\theta_E/2)-n^{2/3}}=:1+\delta_n',
@@ -1378,10 +1378,10 @@ of $w$. Hence the expected size of the fibre is at most
 and $\delta_n'\to0$ by \eqref{eq:decodecond}.
 
 By Jensen's inequality, the expectation over $(\Psi_2,\Psi_5)$ of
-$H(b,E\mid R-2Q)+H(b,w,i,j\mid R,Q)$ is at most
+$H(z,E\mid R-2Q)+H(z,w,i,j\mid R,Q)$ is at most
 $\log(1+\delta_n)+\log(1+\delta_n')$, which is less than $1$ for large $n$.
 Fix matrices for which the sum is less than $1$. Then
-$H(R-2Q)=H(b,E)-H(b,E\mid R-2Q)$ and $H(R,Q)=H(b,w,i,j)-H(b,w,i,j\mid R,Q)$
+$H(R-2Q)=H(z,E)-H(z,E\mid R-2Q)$ and $H(R,Q)=H(z,w,i,j)-H(z,w,i,j\mid R,Q)$
 give the claim.
 \end{proof}
 
@@ -1400,7 +1400,7 @@ $n+r_4<j\le n+r_4+r_5$, and $q_j=1$ for $n+r_4+r_5<j\le L$. Identify $\cG$
 with $\prod_{j\le n+r_4+r_5}\Z/q_j\Z$, represent residues modulo $q_j$ by
 integers in $[0,q_j)$, and put $R_j=Q_j=0$ for $j>n+r_4+r_5$. Let
 $(Z_{1,j},Z_{2,j})$, $1\le j\le L$, be independent copies of the noise pair
-\eqref{eq:noise}, independent of $(b,w,i,j)$, and define $S,T\in\Z^L$ by
+\eqref{eq:noise}, independent of the strings $(z,w,i,j)$, and define $S,T\in\Z^L$ by
 \begin{equation}\label{eq:law}
  S_j=R_j+q_jZ_{1,j},\qquad T_j=Q_j+q_jZ_{2,j}\qquad(1\le j\le L).
 \end{equation}
@@ -1665,7 +1665,8 @@ $\Delta$ is as in \eqref{eq:Delta}, and
  e_0=\tfrac1{250}.
 \]
 For a real $t$ write $f(t)=\E e^{\mathrm itS}$ and $\varphi(t)=\E e^{\mathrm
-itX'}$, where $X'=S-T$.
+itX'}$, where $X'=S-T$; in this section $\varphi$ denotes this characteristic
+function, not the map of Lemma~\ref{lem:encode}.
 
 \begin{lemma}[Mutual information and expectations]\label{lem:pinsker}
 Let $U,V$ be random variables with finite support and $I(U;V)<1/125000$, and
@@ -1857,10 +1858,10 @@ $M\le\log K$. Theorem~\ref{thm:support}(a) gives $4\log N+\epsilon_N\log N\le
 Corollary~\ref{cor:sets} hold verbatim for random variables, or finite sets,
 in a torsion-free abelian group, for instance in $\R$. Indeed, the finitely
 many values of $X$ and $Y$ (or the elements of $A$ and $B$) generate a finitely
-generated torsion-free group $\Gamma$, which is isomorphic to $\Z^d$ for some
+generated torsion-free group $\mathcal T$, which is isomorphic to $\Z^d$ for some
 $d$. Composing such an isomorphism with the map of Lemma~\ref{lem:encode} for
 the finite set of values of $X$, $Y$, $X\pm Y$ and $X+2Y$ gives a homomorphism
-$\Gamma\to\Z$ that is injective on all these values. It preserves all the
+$\mathcal T\to\Z$ that is injective on all these values. It preserves all the
 entropies and the number $N$ in Theorem~\ref{thm:support}, and the sizes of
 the five sets in Corollary~\ref{cor:sets}. The Lean proofs cover $\Z$ and
 $\R$. For $\R$ they do not use this reduction, but repeat the argument of this
@@ -1987,7 +1988,16 @@ mixed-moduli construction behind the constant $c_1$ by Claude (Fable); the
 $\frac{292}{171}$ argument twice by Claude; and the arguments for
 Theorem~\ref{thm:classes}\PB{} by Claude. All numerical values were recomputed
 by several independent programs in rational interval arithmetic, among them
-\texttt{certificates/certify.py}. \LeanStatusSentence\ The exposition was written with the assistance of
+\texttt{certificates/certify.py}. \LeanStatusSentence\ In the Lean
+formalization, the rates of Remark~\ref{rem:layerR} are defined by
+\texttt{C3c.\allowbreak LayerR.\allowbreak Assembly.\allowbreak BroadRate},
+the three bounds on rates are
+\texttt{C3c.\allowbreak LayerR.\allowbreak Assembly.\allowbreak binary\_\allowbreak rate},
+\texttt{product\_\allowbreak rate} and \texttt{excess\_\allowbreak rate}, the
+version for sublattices is \texttt{top\_\allowbreak classes}, and the
+existence of rates is \texttt{Lift.\allowbreak exists\_\allowbreak broadRate}.\IfGeneral{ The
+formalization of Theorem~\ref{thm:support} and Corollary~\ref{cor:sets}
+covers $\Z$ and $\R$, but not a general torsion-free group.}{} The exposition was written with the assistance of
 Claude and OpenAI Codex. The manuscript has not been peer reviewed by human referees.
 
 \begin{thebibliography}{Bro}
