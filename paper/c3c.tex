@@ -77,7 +77,8 @@
 \newcommand{\LeanStatusSentence}{%
 \IfGeneral{Theorems~\ref{thm:main}, \ref{thm:support}
 and~\ref{thm:classes}}{Theorems~\ref{thm:main} and~\ref{thm:classes}} are
-formalized in Lean~4 with Mathlib%
+formalized in Lean~4 with Mathlib, including the statement on rates in
+Theorem~\ref{thm:classes}\PB{}%
 \lean@reset
 \IfMember{\lean@add{Proposition~\ref{prop:member}}}{}%
 \IfGeneral{\lean@add{Corollary~\ref{cor:sets}}}{}%
@@ -127,14 +128,20 @@ factor.} \IfCondTwo{Finally we prove two kinds of conditional upper bounds:
 $292/171$ for integer laws whose quotients by a vector of moduli are close to
 Gaussian, and strict upper bounds $1.702978620110$, $1.727607151844$ and
 $1.734435464403$ for the amplified rate of the entropy profile obtained by
-adding Gaussian coordinates to a residue law in one of three classes. These
-bounds concern the stated laws and profiles, not $\Cth$.}{Finally we prove
+adding Gaussian coordinates to a residue law in one of three classes, together
+with the same numbers as non-strict upper bounds for the rates of the
+corresponding lift-and-hash constructions with one residue coordinate per
+Gaussian coordinate. These bounds concern the stated laws, profiles and
+constructions, not $\Cth$.}{Finally we prove
 strict upper bounds $1.702978620110$, $1.727607151844$ and $1.734435464403$
 for the amplified rate of the entropy profile obtained by adding Gaussian
-coordinates to a residue law in one of three classes, and we sketch, with
-formal verification in progress, a conditional bound $292/171$ for integer
-laws whose quotients by a vector of moduli are close to Gaussian. These
-bounds concern the stated laws and profiles, not $\Cth$.}
+coordinates to a residue law in one of three classes, together with the same
+numbers as non-strict upper bounds for the rates of the corresponding
+lift-and-hash constructions with one residue coordinate per Gaussian
+coordinate, and we sketch, with formal verification in progress, a
+conditional bound $292/171$ for integer laws whose quotients by a vector of
+moduli are close to Gaussian. These bounds concern the stated laws, profiles
+and constructions, not $\Cth$.}
 \end{abstract}
 
 \maketitle
@@ -349,11 +356,38 @@ of Gaussian coordinates) the \emph{lifted profile} is
 \]
 and we write $M'=M(P')$, $D'=P'_D$, $J'=P'_J$. An integer lift of $(R,Q)$ by
 fine discretizations of the Gaussian has, after the shift above, a profile
-close to $P'$ only in a limit; see Remark~\ref{rem:layerR}.
+close to $P'$ only in a limit. The rates of such lifts are defined below by
+taking limits in a fixed order; see Remark~\ref{rem:layerR}.
 
 Entropies in nats are written $H_e=(\ln2)\,H$. For integers $q_j\ge1$ and
 $z\in\Z$ we write $z\bmod q_j$ for the representative in $[0,q_j)$, and apply
 this coordinatewise to vectors.
+
+\emph{Rates of lifts.} Suppose that $\cG=\prod_{j<m}\Z/q_j\Z$ for integers
+$q_j\ge1$, so that there is exactly one residue coordinate for each of the $m$
+Gaussian coordinates. Let $\Gamma$ be a positive definite $2m\times2m$ matrix,
+put $\gamma(z)=\exp(-\frac12z^{\mathsf T}\Gamma^{-1}z)$ for
+$z\in\R^m\times\R^m$, and let $f_1,f_2,\dots$ be continuous functions with
+compact support such that $0\le f_n\le\gamma$, $f_n(0)>0$ and $f_n\to\gamma$
+pointwise. For $n,K\ge1$ the \emph{lift} of $(R,Q)$ is the finitely supported
+pair
+\[
+ (S,T)=(\tilde R+q\odot A,\ \tilde Q+q\odot B)\in\Z^m\times\Z^m ,
+\]
+where $\tilde R,\tilde Q\in\prod_j[0,q_j)$ are the representatives of $R,Q$,
+$q\odot A=(q_jA_j)_j$, and $(A,B)\in\Z^m\times\Z^m$ is independent of $(R,Q)$
+with $\Pr[(A,B)=x]$ proportional to $f_n(x/K)$. For a finitely supported law
+on $\Z^m\times\Z^m$, a \emph{type-class ratio} is a limit, as the length $b$
+tends to infinity along rational laws converging to the given one, of
+$H(S_b-2T_b)/M_b$, where $(S_b,T_b)$ is uniform on a retained subset of one
+cell of the type class of length $b$, the cell being cut out by a common random
+linear hash as in the proof of Proposition~\ref{prop:amp}, the retained subset
+has $2^{-o(b)}$ times the size of the cell, $M_b$ is the largest of the four
+test entropies of $(S_b,T_b)$, and $M_b\ge\delta b$ for a constant $\delta>0$.
+A \emph{rate} of the lift is a number $r=\lim_n\lim_Kx_{n,K}$, where
+$x_{n,K}$ is a type-class ratio of the lift at $(n,K)$ and both limits may be
+taken along subsequences. Remark~\ref{rem:layerR} gives the precise form of
+this definition and explains the order of the limits.
 
 \newcommand{\CondTwoSetup}{Let $L\ge1$ be an
 integer, let $q\in\Z_{>0}^L$ be a vector of moduli, and let $(S,T)$ be a random
@@ -429,6 +463,20 @@ Then $\Phi(P')<1.727607151844$.
 \emph{(Residue excess.)} If the excess
 $E=H(R-2Q)-\frac12\big(H(R)+H(Q)\big)$ satisfies $E\le2m$, then
 $\Phi(P')<1.734435464403$.}
+\newcommand{\RatesPart}{\emph{(Rates of concrete constructions.)} For each
+$i\ge1$ let $(R_i,Q_i)$ be a residue pair in a group
+$\cG_i=\prod_{j<m_i}\Z/q_{i,j}\Z$ with $m_i\ge1$, so that there is one residue
+coordinate for each of the $m_i$ Gaussian coordinates, lift it as in the
+definition of rates above, with its own $\Gamma$ and cutoffs, let $r_i$ be a
+rate of this lift, and suppose that $r_i\to r$. The hypotheses $D'>M'$ and
+$2M'>J'$ are not used here. If every $(R_i,Q_i)$, with $m=m_i$, satisfies the
+hypothesis of (i), then $r\le1.702978620110$; if every one satisfies the
+hypothesis of (ii), then $r\le1.727607151844$; and if every one satisfies the
+hypothesis of (iii), then $r\le1.734435464403$. In particular these bounds hold
+for every rate of a single such lift. The definition of rates requires the
+normalized test entropy $M_b/b$ to stay above a positive constant, so cells
+whose test entropy per letter tends to $0$ are not covered, and no bound is
+asserted for their ratios.}
 \IfCondTwo{%
 \begin{theorem}[Upper bounds for classes of constructions]\label{thm:classes}
 \begin{enumerate}
@@ -438,20 +486,25 @@ $\Phi(P')<1.734435464403$.}
 \CondTwoItems
 \end{enumerate}
 
-\item[(b)] \emph{(Three classes of residue laws; lifted profiles.)}
+\item[(b)] \emph{(Three classes of residue laws; lifted profiles and rates.)}
 \ClassesSetup
 \begin{enumerate}
 \ClassesItems
 \end{enumerate}
+\RatesPart
 \end{enumerate}
 \end{theorem}
 
-All parts are proved in the supplement. The numbers in~(b) are values
-$(1+2r)/(1+r)$ for rational $r$ at which an explicit inequality between
-entropies is certified, through \eqref{eq:hashform}; they are not claimed to be
-optimal for the classes. Part~(b) is a strict upper bound for the amplified
-rate of the lifted profile $P'$. It is neither a bound for $\Cth$ nor a
-statement about the rates of particular constructions. In~(b), $D'>M'$ alone
+Part~(a) and items (i)--(iii) of~(b) are proved in the supplement. The
+statement on rates in~(b) is deduced from items (i)--(iii) in the Lean
+formalization; Remark~\ref{rem:layerR} outlines the argument. The numbers
+in~(b) are values $(1+2r)/(1+r)$ for rational $r$ at which an explicit
+inequality between entropies is certified, through \eqref{eq:hashform}; they
+are not claimed to be optimal for the classes. Items (i)--(iii) of~(b) are
+strict upper bounds, $\Phi(P')<C$, for the amplified rate of the lifted profile
+$P'$. The statement on rates is a non-strict upper bound, $r\le C$ with the
+same constant $C$, for rates of the concrete lifts defined above; strictness is
+not claimed for limits of rates. Neither is a bound for $\Cth$. In~(b), $D'>M'$ alone
 already gives $M'+D'-J'>0$ (Lemma~S1.1 of the supplement); the hypothesis
 $2M'>J'$ is the one of the formal statement. The constants in~(a) are in nats,
 and the margin $0.000048\,L$ in \eqref{eq:thmA} is used only in~(iii). The
@@ -460,18 +513,24 @@ a parent $(S,T)$ satisfying \eqref{eq:thmA} and a number $b>0$ as in~(iii)
 exist.
 }{%
 \begin{theorem}[Upper bounds for classes of constructions]\label{thm:classes}
-\emph{(Three classes of residue laws; lifted profiles.)} \ClassesSetup
+\emph{(Three classes of residue laws; lifted profiles and rates.)}
+\ClassesSetup
 \begin{enumerate}
 \ClassesItems
 \end{enumerate}
+\RatesPart
 \end{theorem}
 
-The theorem is proved in the supplement. The numbers in it are values
-$(1+2r)/(1+r)$ for rational $r$ at which an explicit inequality between
-entropies is certified, through \eqref{eq:hashform}; they are not claimed to be
-optimal for the classes. Theorem~\ref{thm:classes} is a strict upper bound for
-the amplified rate of the lifted profile $P'$. It is neither a bound for
-$\Cth$ nor a statement about the rates of particular constructions. Here
+Items (i)--(iii) are proved in the supplement. The statement on rates is
+deduced from them in the Lean formalization; Remark~\ref{rem:layerR} outlines
+the argument. The numbers in the theorem are values $(1+2r)/(1+r)$ for
+rational $r$ at which an explicit inequality between entropies is certified,
+through \eqref{eq:hashform}; they are not claimed to be optimal for the
+classes. Items (i)--(iii) are strict upper bounds, $\Phi(P')<C$, for the
+amplified rate of the lifted profile $P'$. The statement on rates is a
+non-strict upper bound, $r\le C$ with the same constant $C$, for rates of the
+concrete lifts defined above; strictness is not claimed for limits of rates.
+Neither is a bound for $\Cth$. Here
 $D'>M'$ alone already gives $M'+D'-J'>0$ (Lemma~S1.1 of the supplement); the
 hypothesis $2M'>J'$ is the one of the formal statement.
 
@@ -524,20 +583,44 @@ places no restriction on the number of Gaussian coordinates or on quotient
 entropy deficits.
 
 \begin{remark}[Profiles and rates]\label{rem:layerR}
-Theorem~\ref{thm:classes}\PB{} is stated for the profile $P'$. To compare it
-with the rate of a concrete lift-and-hash construction one takes limits in the
-following order: the residue law is fixed, together with a finite
-approximation of the broad lift; then the type-class length $b$ tends to
-infinity, with a common random linear hash as in Proposition~\ref{prop:amp};
-then the broad-lift limit is taken at the fixed residue law (mesh $1/K\to0$,
-with a discretized truncated Gaussian, whose entropies converge to
-$P'$ plus a common shift); and finally the limit over blocks $n\to\infty$.
-Equivalent diagonal sequences may be used. We do not prove a rate theorem of
-this kind for the classes of Theorem~\ref{thm:classes}\PB{}, and we make no
-claim about which concrete constructions are covered by it. The proof of
-Theorem~\ref{thm:main} does not pass through this limit: it replaces the
-Gaussian by explicit binomial noise with explicit $O(1/N)$ errors
-(Section~\ref{sec:noise}).
+The rates in Theorem~\ref{thm:classes}\PB{} are limits taken in the
+following order. The residue law is fixed, together with a finite
+approximation of the broad lift (a cutoff $f_n$ and a mesh $1/K$); then the
+type-class length $b$ tends to infinity, along rational approximations of the
+law, with a common random linear hash as in Proposition~\ref{prop:amp}; then
+the mesh limit $K\to\infty$ is taken at the fixed cutoff, and then the cutoff
+limit $n\to\infty$; finally the limit over blocks is taken, which is the
+limit $r_i\to r$ in the theorem. Subsequences may be used in the two lift
+limits. The formal definition is \texttt{C3c.LayerR.Assembly.BroadRate}, and
+the three bounds are \texttt{C3c.LayerR.Assembly.binary\_rate},
+\texttt{product\_rate} and \texttt{excess\_rate}. In outline: if, up to the
+common shifts of \eqref{eq:shift}, the profiles of the laws along which the
+limits are taken converge to a profile $P$ at which one of the linear
+functionals used in the proofs of items (i)--(iii) is negative, with
+parameter $\rho$ (this implies $D+\rho J<(1+2\rho)M$), then every limit of
+type-class ratios is at most $(1+2\rho)/(1+\rho)$; as $K\to\infty$ and then $n\to\infty$, the profile of
+the lift, shifted by the profile of the noise, converges to $\pi(R,Q)$ plus
+the profile of a Gaussian pair with covariance $\Gamma$; the Gaussian part is
+dominated by $m\,P_G(u,v)$ at a single point $u^2+v^2<1$; and the class
+hypothesis makes the functional negative at $P$, as in items (i)--(iii).
+
+The scope of the statement on rates is as follows. It concerns residue groups
+$\prod_{j<m}\Z/q_j\Z$ with exactly one residue coordinate for each Gaussian
+coordinate; residue groups that need more cyclic factors than there are
+Gaussian coordinates are not covered. Type-class cells whose normalized test
+entropy tends to $0$ are excluded by the definition of rates, and no bound is
+asserted for them. The conclusions are non-strict. The formal statements are
+somewhat more general than Theorem~\ref{thm:classes}\PB{}: the noise $(A,B)$
+may be restricted to a sublattice of finite index in $\Z^m\times\Z^m$, in
+which case the class hypotheses are imposed on effective residues, which
+coincide with $(R,Q)$ for the full lattice (\texttt{top\_classes}); and in the
+product class independent products of such lifts with finite blocks lifted by
+binomial noise $\Bin(K,\frac12)$, with $K$ even and $K\ge2^{20}$, are also
+allowed. Every lift as above has a rate in $[0,2]$
+(\texttt{Lift.exists\_broadRate}), so the hypothesis that $r_i$ is a rate is
+not vacuous. The proof of Theorem~\ref{thm:main} does not pass through these
+limits: it replaces the Gaussian by explicit binomial noise with explicit
+$O(1/N)$ errors (Section~\ref{sec:noise}).
 \end{remark}
 
 \IfCondTwo{%
@@ -570,7 +653,10 @@ is determined by its image in a group of exponent~$2$ up to a small conditional
 entropy, and the residues are lifted by independent Gaussian-like noise.
 Part~\PB{}(i) shows that every lifted profile with this property, with
 conditional entropies at most $1/50000$ bit per Gaussian coordinate, has
-amplified rate less than $1.702978620110$. Parts~\PB{}(ii) and~\PB{}(iii)
+amplified rate less than $1.702978620110$, and the statement on rates in
+Theorem~\ref{thm:classes}\PB{} gives the bound $\le1.702978620110$ for the rates
+of the corresponding concrete lifts when there is one residue coordinate for
+each Gaussian coordinate. Parts~\PB{}(ii) and~\PB{}(iii)
 allow other residue blocks, at the cost of weaker bounds\IfCondTwo{, and
 part~(a) applies directly to integer laws whose quotients by the moduli are
 close to Gaussian}{; the conditional bound sketched in
