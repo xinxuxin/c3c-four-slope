@@ -89,7 +89,8 @@ Lemma~\ref{M-lem:KT} or \IfCondTwo{\eqref{M-eq:thmA}}{\eqref{M-eq:KTintro}}
 are to the paper, whose notation we
 use: logarithms are to base $2$, $H$ is entropy in bits and $H_e=(\ln2)H$ is
 entropy in nats; for random variables with a density, $h$ and $h_e$ denote
-differential entropy in bits and in nats. Profiles $\pi(R,Q)$, the Gaussian
+differential entropy in bits and in nats (in the paper, $h$ also denotes the
+binary entropy function; it does not occur here). Profiles $\pi(R,Q)$, the Gaussian
 profile $P_G(u,v)$, lifted profiles $P'=\pi(R,Q)+m\,P_G(u,v)$, $M(\pi)$ and
 $\Phi(\pi)$ are as defined before Theorem~\ref{M-thm:classes}. The numerical inequalities used below are
 collected in Section~\ref{sec:numerics}; they are certified by the program
@@ -126,10 +127,10 @@ strict.
 \end{lemma}
 
 \begin{proof}
-Write $M=M(\pi)$, $D=\pi_D$, $J=\pi_J$ and $\kappa=(1+2r)/(1+r)$. Since the
+Write $M=M(\pi)$, $D=\pi_D$, $J=\pi_J$ and $\lambda_r=(1+2r)/(1+r)$. Since the
 weights are nonnegative and sum to $1+2r$, $\cL(\pi)\ge D+rJ-(1+2r)M$. As the
-denominator $M+D-J$ is positive, $\Phi(\pi)\le\kappa$ is equivalent to
-$(2-\kappa)D+(\kappa-1)J\le\kappa M$, that is, after multiplying by $1+r$, to
+denominator $M+D-J$ is positive, $\Phi(\pi)\le\lambda_r$ is equivalent to
+$(2-\lambda_r)D+(\lambda_r-1)J\le\lambda_r M$, that is, after multiplying by $1+r$, to
 $D+rJ\le(1+2r)M$. The strict version is the same.
 \end{proof}
 
@@ -393,7 +394,7 @@ last assertion. The encoding of Lemma~\ref{M-lem:encode} from $\Z^b$ to $\Z$
 changes none of these entropies.
 \end{proof}
 
-\begin{remark}[Sets; not formalized in Lean]\label{rem:realizesets}
+\begin{remark}[Sets]\label{rem:realizesets}
 We expect that for every $N_0$ and all large $b$ the sets $A,B,G$ of the
 proof of Proposition~\ref{prop:realize} also have the properties stated in
 Proposition~\ref{M-prop:amp}: $\mathcal N=\max\{|A|,|B|,|A\stackrel{G}{+}B|,
@@ -417,7 +418,7 @@ $q$ satisfy, in nats and with $M$ the largest of the four test entropies,
  7M-3H_e(S,T)-H_e(S-2T)\ \ge\ 0.1906\,L-\big(2\Delta_s+2\Delta_t+\Delta_+
  +2\Delta_-\big).
 \end{equation}
-One may ask whether there is $c>0$ such that every difference-injective law
+Consider whether there is $c>0$ such that every difference-injective law
 ($H(S,T)=H(S-2T)$) with $H(S-2T)/M$ sufficiently close to $\frac74$ admits $L$
 and $q$ for which the right side of \eqref{eq:KTvalue} is at least $cM$. Since the
 set and entropy versions of $\Cth$ are equal, this statement is equivalent to
@@ -426,8 +427,8 @@ $H(S-2T)\le\frac{7-c}4M$; the uniform law on a graph whose difference map is
 injective is such a law, and every graph $G$ contains a subgraph on which the
 difference map is injective, with the same difference set and with test sets
 contained in those of $G$; so $\Cth<\frac74$. Conversely, if $\Cth<\frac74$ then
-no law has $H(S-2T)/M>\Cth$, and the statement holds vacuously. It is therefore
-a reformulation of the problem rather than a reduction of it.
+no law has $H(S-2T)/M>\Cth$, and the statement holds vacuously. So the
+statement is equivalent to the problem itself and does not reduce it.
 \end{remark}
 }{}
 
@@ -890,7 +891,7 @@ $f(p_0)+5(|f_u|+|f_v|)^2=-7.09\ldots\cdot10^{-12}$; $\frac{13r-29}{25}\ge\frac1{
 $\frac{19r}{75}\ge\frac1{10}$, $r-1\ge\frac32$, $\frac r3\cdot1.81\ge\frac32$;
 the three-case bound; $\frac1{500}+\frac l{25}-\frac34l^2<0$ and $\frac1{25}-
 \frac32l<0$ at $l=\frac1{10}$.
-\item[(\ref{sec:e})] \IfCondTwo{$(1+\theta_i)\ln2/\gamma<0.3806<0.383$ and
+\item[] \emph{Section~\ref{sec:e}.} \IfCondTwo{$(1+\theta_i)\ln2/\gamma<0.3806<0.383$ and
 }{}$\theta_i/\gamma<1.93\cdot10^{-5}$.
 \end{enumerate}
 \end{sloppypar}
