@@ -11,8 +11,9 @@ project:
     constant C_3c of Katz and Tao is at least 1.699226404943128. The
     development also proves the entropy version, conditional upper bounds
     (292/171 under residue and near-Gaussian hypotheses; three strict bounds
-    for classes of lifted profiles) and that the construction lies in those
-    classes.
+    for classes of lifted profiles, and the same constants as non-strict
+    bounds for the rates of the corresponding lift-and-hash constructions)
+    and that the construction lies in those classes.
   authors:
     - "Xin Xu"
   license: "Apache-2.0"
@@ -52,7 +53,8 @@ status:
     definitions written out in core Mathlib terms. The full development (C3c)
     additionally proves the entropy version and C3c_ent > c1, the integer
     and real cases of Theorem 1.2 and Corollary 10.5, the conditional upper
-    bounds of Theorem 1.3 and Proposition 8.1 of the paper.
+    bounds of Theorem 1.3, including the rate bounds of Theorem 1.3(b), and
+    Proposition 8.1 of the paper.
   # Counts the proof development; excludes the deliberate statement placeholder in Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -134,7 +136,12 @@ alignment:
       lean: "C3c.Classes.binary_bound"
       module: "C3c.Classes.Statement"
       status: "proved"
-      note: "Also C3c.Classes.product_bound and C3c.Classes.excess_bound."
+      note: "Also C3c.Classes.product_bound and C3c.Classes.excess_bound. Strict bounds for lifted profiles."
+    - source: "Theorem 1.3(b)"
+      lean: "C3c.LayerR.Assembly.binary_rate"
+      module: "C3c.LayerR.Assembly.Statement"
+      status: "proved"
+      note: "Also product_rate and excess_rate. Non-strict bounds for rates of concrete lifts; residue group prod_{j<m} Z/q_j with one residue coordinate per Gaussian coordinate; cells whose test entropy per letter tends to 0 are not covered. See also top_classes and Lift.exists_broadRate."
     - source: "Proposition 8.1"
       lean: "C3c.Classes.proposition_8_1"
       module: "C3c.Classes.MemberR3"

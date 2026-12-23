@@ -23,7 +23,9 @@ is in the Palomar statement in `Challenge.lean`. Its proof is in `Solution.lean`
 | Theorem 1.2(b) (amplified rate), integer laws | `C3c.General.theorem_1_2_b` |
 | Theorem 1.2(b), real laws | `C3c.General.theorem_1_2_b_real` |
 | Theorem 1.3(a) (292/171 under (A1), (A2)) | `Cond292.theoremA`, `Cond292.theoremB`, `Cond292.coverage` |
-| Theorem 1.3(b) (three profile classes) | `C3c.Classes.binary_bound`, `C3c.Classes.product_bound`, `C3c.Classes.excess_bound` |
+| Theorem 1.3(b), rates of concrete constructions (non-strict `r ≤ C`; residue group `∏_{j<m} ℤ/q_j`, one residue coordinate per Gaussian coordinate; cells with test entropy per letter tending to 0 not covered) | `C3c.LayerR.Assembly.binary_rate`, `C3c.LayerR.Assembly.product_rate`, `C3c.LayerR.Assembly.excess_rate` |
+| Theorem 1.3(b), class hypotheses for the full lattice; rates exist | `C3c.LayerR.Assembly.top_classes`, `C3c.LayerR.Assembly.ProductFamily.of_top`, `C3c.LayerR.Assembly.Lift.exists_broadRate` |
+| Theorem 1.3(b)(i)–(iii), lifted profiles (strict `Φ(P') < C`) | `C3c.Classes.binary_bound`, `C3c.Classes.product_bound`, `C3c.Classes.excess_bound` |
 | Proposition 8.1 (the construction lies in the three classes) | `C3c.Classes.proposition_8_1`, `C3c.Classes.proposition_8_1_lower` |
 | Corollary 10.5 (set bound), sets of integers | `C3c.General.corollary_10_5` |
 | Corollary 10.5, sets of real numbers | `C3c.General.corollary_10_5_real` |

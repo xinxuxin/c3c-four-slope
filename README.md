@@ -23,12 +23,21 @@ Write $D = H(X-Y)$ and let $M$ be the largest of the four test entropies.
   `C3c.General.theorem_1_2_a_real`, `C3c.General.theorem_1_2_ratio_real` and
   `C3c.General.theorem_1_2_b_real` for real laws.
 - **Theorem 1.3(a)** (Lean): the bound $292/171$ for integer laws satisfying the residue and near-Gaussian quotient hypotheses (A1) and (A2).
-- **Theorem 1.3(b)** (Lean): strict upper bounds 1.702978620110, 1.727607151844 and 1.734435464403 on the amplified rates of three classes of lifted profiles. **Proposition 8.1** (Lean): the construction of Theorem 1.1 lies in these classes.
+- **Theorem 1.3(b)** (Lean): for residue laws in three classes, upper bounds
+  1.702978620110, 1.727607151844 and 1.734435464403 on the rates of the
+  concrete lift-and-hash constructions (`C3c.LayerR.Assembly.binary_rate`,
+  `product_rate`, `excess_rate`). These rate bounds are non-strict ($\le$). They
+  apply when the residue group is $\prod_{j<m}\mathbb{Z}/q_j$, one residue
+  coordinate for each of the $m$ Gaussian coordinates. Cells whose test entropy
+  per letter tends to 0 are not covered. The same constants are strict upper
+  bounds ($<$) on the amplified rates of the lifted profiles
+  (`C3c.Classes.binary_bound`, `product_bound`, `excess_bound`).
+  **Proposition 8.1** (Lean): the construction of Theorem 1.1 lies in these classes.
 - **Corollary 10.5** (Lean, `C3c.General.corollary_10_5` and `C3c.General.corollary_10_5_real`).
   For a finite integer or real graph with at least two distinct differences,
   the number of differences is at most $2^{-1/500000}N^{7/4}$, with $N$ as in Theorem 1.1.
 
-These upper bounds concern the stated laws and profiles. The unrestricted
+These upper bounds concern the stated laws, profiles and constructions. The unrestricted
 upper bound remains $7/4$.
 
 ## Repository
