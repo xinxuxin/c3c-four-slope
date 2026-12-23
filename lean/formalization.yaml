@@ -51,8 +51,8 @@ status:
     Challenge.lean states the set version of the lower bound with all
     definitions written out in core Mathlib terms. The full development (C3c)
     additionally proves the entropy version and C3c_ent > c1, the integer
-    cases of Theorem 1.2 and Corollary 10.5, the conditional upper bounds
-    of Theorem 1.3 and Proposition 8.1 of the paper.
+    and real cases of Theorem 1.2 and Corollary 10.5, the conditional upper
+    bounds of Theorem 1.3 and Proposition 8.1 of the paper.
   # Counts the proof development; excludes the deliberate statement placeholder in Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -105,11 +105,26 @@ alignment:
       module: "C3c.General.Statement"
       status: "proved"
       note: "Integer case. Also C3c.General.theorem_1_2_ratio."
+    - source: "Theorem 1.2(a)"
+      lean: "C3c.General.theorem_1_2_a_real"
+      module: "C3c.General.Real"
+      status: "proved"
+      note: "Real case, proved directly with the characters of the real line."
+    - source: "Theorem 1.2(a)"
+      lean: "C3c.General.theorem_1_2_ratio_real"
+      module: "C3c.General.Real"
+      status: "proved"
+      note: "Real case, in ratio form."
     - source: "Theorem 1.2(b)"
       lean: "C3c.General.theorem_1_2_b"
       module: "C3c.General.Statement"
       status: "proved"
       note: "Integer case, including the amplified rate."
+    - source: "Theorem 1.2(b)"
+      lean: "C3c.General.theorem_1_2_b_real"
+      module: "C3c.General.Real"
+      status: "proved"
+      note: "Real case, including the amplified rate."
     - source: "Theorem 1.3(a)"
       lean: "Cond292.theoremA"
       module: "C3c.Cond292.Statement"
@@ -130,5 +145,10 @@ alignment:
       module: "C3c.General.Statement"
       status: "proved"
       note: "Set bound in the integer case."
+    - source: "Corollary 10.5"
+      lean: "C3c.General.corollary_10_5_real"
+      module: "C3c.General.Real"
+      status: "proved"
+      note: "Set bound for finite sets of real numbers. General torsion-free groups are not formalized."
 
 acknowledgements: "Lean 4 and Mathlib."

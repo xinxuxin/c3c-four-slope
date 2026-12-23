@@ -18,12 +18,18 @@ is in the Palomar statement in `Challenge.lean`. Its proof is in `Solution.lean`
 |---|---|
 | Theorem 1.1(a), self-contained statement for the Palomar registry | `C3c.lower_bound_sets` (`Challenge.lean`, proved in `Solution.lean`) |
 | Theorem 1.1 (lower bound, set and entropy versions) | `C3c.Lower.theorem_1_1` |
-| Theorem 1.2(a) (support-dependent upper bound and ratio) — Lean: integer case | `C3c.General.theorem_1_2_a`, `C3c.General.theorem_1_2_ratio` |
-| Theorem 1.2(b) (amplified rate) — Lean: integer case | `C3c.General.theorem_1_2_b` |
+| Theorem 1.2(a) (support-dependent upper bound and ratio), integer laws | `C3c.General.theorem_1_2_a`, `C3c.General.theorem_1_2_ratio` |
+| Theorem 1.2(a), real laws | `C3c.General.theorem_1_2_a_real`, `C3c.General.theorem_1_2_ratio_real` |
+| Theorem 1.2(b) (amplified rate), integer laws | `C3c.General.theorem_1_2_b` |
+| Theorem 1.2(b), real laws | `C3c.General.theorem_1_2_b_real` |
 | Theorem 1.3(a) (292/171 under (A1), (A2)) | `Cond292.theoremA`, `Cond292.theoremB`, `Cond292.coverage` |
 | Theorem 1.3(b) (three profile classes) | `C3c.Classes.binary_bound`, `C3c.Classes.product_bound`, `C3c.Classes.excess_bound` |
 | Proposition 8.1 (the construction lies in the three classes) | `C3c.Classes.proposition_8_1`, `C3c.Classes.proposition_8_1_lower` |
-| Corollary 10.5 (set bound) | `C3c.General.corollary_10_5` |
+| Corollary 10.5 (set bound), sets of integers | `C3c.General.corollary_10_5` |
+| Corollary 10.5, sets of real numbers | `C3c.General.corollary_10_5_real` |
+
+The paper extends Theorem 1.2 and Corollary 10.5 to torsion-free abelian groups.
+In Lean they are proved for `ℤ` and for `ℝ`, but not for a general torsion-free group.
 
 To print the axioms of a declaration:
 
